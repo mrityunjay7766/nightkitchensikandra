@@ -499,6 +499,56 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
 
+<!-- Paneer Makhni Pizza -->
+<div class="food-card" data-category="pizza">
+  <div class="card-image-wrap">
+    <img 
+      src="https://vumdefdhnmvivncaebgd.supabase.co/storage/v1/object/public/night%20kitchen%20image/Makhni%20Pizza.png" 
+      alt="Paneer Makhni Pizza" 
+      loading="lazy"
+    >
+    <span class="food-tag veg">Veg</span>
+  </div>
+
+  <div class="card-body">
+    <h3>Paneer Makhni Pizza</h3>
+
+    <label class="size-label">Select Size & Serving:</label>
+
+    <select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)">
+      <option value="200" data-size="Regular - 1 Person">
+        Regular - ₹200 (1 Person)
+      </option>
+      <option value="300" data-size="Medium - 2 Persons">
+        Medium - ₹300 (2 Persons)
+      </option>
+      <option value="400" data-size="Large - 3 Persons">
+        Large - ₹400 (3 Persons)
+      </option>
+    </select>
+
+    <p class="price">₹200</p>
+
+    <div class="btn-group">
+      <button 
+        class="order-btn cart-btn" 
+        onclick="addToCart('Paneer Makhni Pizza (Regular - 1 Person)',200)"
+      >
+        Add to Cart
+      </button>
+
+      <a 
+        class="order-btn wa-btn" 
+        href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Makhni%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-200"
+      >
+        Order on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+  
+
   <!-- Special Paneer Pizza -->
   <div class="food-card" data-category="pizza">
     <div class="card-image-wrap">
