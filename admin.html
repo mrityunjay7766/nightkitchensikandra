@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Control | Night Kitchen Sikandra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .panel-box {
+    background: #141414;
+    border: 2px solid #00ffff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 20px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+  }
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.35rem;
+    color: #00ffff;
+    text-align: center;
+    margin: 0 0 6px;
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .status-card {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .status-label { font-size: 12px; color: #aaa; text-transform: uppercase; }
+  .current-mode {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 6px;
+    color: #00ff80;
+  }
+  .current-msg { font-size: 13px; color: #ccc; margin-top: 4px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  input {
+    width: 100%;
+    background: #222;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  input:focus { outline: none; border-color: #00ffff; }
+
+  .btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .mode-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .mode-btn:active { transform: scale(0.97); }
+  .btn-auto { background: #00ffff; color: #000; }
+  .btn-open { background: #00c853; color: #fff; }
+  .btn-closed { background: #d50000; color: #fff; }
+
+  .feedback {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 14px;
+    min-height: 20px;
+    font-weight: bold;
+  }
+  .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #00ffff;
+    text-decoration: none;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="panel-box">
+  <h1>NIGHT KITCHEN</h1>
+  <div class="subtitle">Owner Control Panel • Sikandra</div>
+
+  <div class="status-card">
+    <div class="status-label">Current Website Mode</div>
+    <div class="current-mode" id="liveModeText">Loading...</div>
+    <div class="current-msg" id="liveMsgText">Fetching status...</div>
+  </div>
+
+  <label for="adminPin">Admin Secret PIN</label>
+  <input type="password" id="adminPin" placeholder="Enter PIN (Default: 7061)" inputmode="numeric">
+
+  <label for="customMsg">Closed Message (Sirf Force Closed ke liye)</label>
+  <input type="text" id="customMsg" value="Kitchen Closed • Opens at 2:00 PM">
+
+  <div class="btn-stack">
+    <button class="mode-btn btn-auto" onclick="setMode('auto')">
+      ⏰ Auto Timer (2:00 PM – 9:00 PM)
+    </button>
+    <button class="mode-btn btn-open" onclick="setMode('force_open')">
+      🎉 Force Open (Festival / Late Night)
+    </button>
+    <button class="mode-btn btn-closed" onclick="setMode('force_closed')">
+      🚫 Force Closed (Emergency / Holiday)
+    </button>
+  </div>
+
+  <div class="feedback" id="feedbackText"></div>
+
+  <a href="index.html" class="back-link">← Back to Customer Menu</a>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://vumdefdhnmvivncaebgd.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_3Nh8y6OCGmm-PjGNxc4y1w_TcH8i93A";
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // Saved PIN auto-fill taaki baar-baar type na karna pade
+  const savedPin = localStorage.getItem("nk_admin_pin");
+  if (savedPin) document.getElementById("adminPin").value = savedPin;
+
+  async function loadCurrentStatus() {
+    const { data, error } = await supabaseClient
+      .from('store_settings')
+      .select('status_mode, custom_message')
+      .eq('id', 1)
+      .single();
+
+    const modeEl = document.getElementById("liveModeText");
+    const msgEl = document.getElementById("liveMsgText");
+
+    if (error || !data) {
+      modeEl.textContent = "Error loading status";
+      modeEl.style.color = "#ff4444";
+      return;
+    }
+
+    document.getElementById("customMsg").value = data.custom_message || "Kitchen Closed • Opens at 2:00 PM";
+
+    if (data.status_mode === "force_open") {
+      modeEl.textContent = "🎉 FORCE OPEN (Festival Mode)";
+      modeEl.style.color = "#00ff80";
+      msgEl.textContent = "Orders 24x7 accept ho rahe hain";
+    } else if (data.status_mode === "force_closed") {
+      modeEl.textContent = "🚫 FORCE CLOSED";
+      modeEl.style.color = "#ff4444";
+      msgEl.textContent = "Message: " + data.custom_message;
+    } else {
+      modeEl.textContent = "⏰ AUTO MODE (2 PM – 9 PM)";
+      modeEl.style.color = "#00ffff";
+      msgEl.textContent = "Daily timing ke hisaab se chal raha hai";
+    }
+  }
+
+  async function setMode(mode) {
+    const pin = document.getElementById("adminPin").value.trim();
+    const msg = document.getElementById("customMsg").value.trim() || "Kitchen Closed • Opens at 2:00 PM";
+    const feedback = document.getElementById("feedbackText");
+
+    if (!pin) {
+      feedback.style.color = "#ff4444";
+      feedback.textContent = "Pehle Admin PIN dalein!";
+      return;
+    }
+
+    feedback.style.color = "#00ffff";
+    feedback.textContent = "Updating...";
+
+    const { data, error } = await supabaseClient.rpc('update_night_kitchen_status', {
+      input_pin: pin,
+      new_mode: mode,
+      new_msg: msg
+    });
+
+    if (error) {
+      feedback.style.color = "#ff4444";
+      feedback.textContent = "Database Error: " + error.message;
+      return;
+    }
+
+    if (data === true) {
+      localStorage.setItem("nk_admin_pin", pin);
+      feedback.style.color = "#00ff80";
+      feedback.textContent = "✅ Status updated successfully!";
+      loadCurrentStatus();
+    } else {
+      feedback.style.color = "#ff4444";
+      feedback.textContent = "❌ Galat Admin PIN! Dobara check karein.";
+    }
+  }
+
+  loadCurrentStatus();
+</script>
+</body>
+</html>
