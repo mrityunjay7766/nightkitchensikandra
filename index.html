@@ -121,6 +121,7 @@ body {
   font-size: 12px;
   font-weight: bold;
   margin-top: 8px;
+  transition: all 0.3s ease;
 }
 
 .status-dot {
@@ -130,6 +131,28 @@ body {
   border-radius: 50%;
   box-shadow: 0 0 8px #00ff80;
   animation: pulseDot 1.5s infinite;
+}
+
+/* ===== STORE CLOSED STYLES ===== */
+.kitchen-status.closed {
+  background: rgba(255, 68, 68, 0.15);
+  border-color: rgba(255, 68, 68, 0.4);
+  color: #ff4444;
+}
+
+.kitchen-status.closed .status-dot {
+  background: #ff4444;
+  box-shadow: 0 0 8px #ff4444;
+  animation: none;
+}
+
+.btn-disabled {
+  background: #333 !important;
+  color: #777 !important;
+  border: 1px solid #444 !important;
+  pointer-events: none;
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 @keyframes pulseDot {
@@ -326,7 +349,7 @@ footer { background: #0d0d0d; text-align: center; padding: 15px; color: #00ffff;
 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .cart-modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #222; }
 .cart-modal-header h3 { margin: 0; color: #00ffff; font-size: 18px; }
-.close-cart-btn { background: none; border: none; color: #aaa; font-size: 26px; cursor: pointer; }
+.close-cart-btn, .close-btn { background: none; border: none; color: #aaa; font-size: 26px; cursor: pointer; }
 .cart-items-container { overflow-y: auto; max-height: 280px; margin: 12px 0; list-style: none; padding: 0; }
 .cart-item-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .cart-item-name { flex: 1; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -409,8 +432,9 @@ document.addEventListener('DOMContentLoaded', function() {
     <h1>NIGHT KITCHEN</h1>
     <button class="auth-header-btn" id="authBtn" onclick="handleAuthHeaderClick()">Login</button>
   </div>
-  <div class="kitchen-status">
-    <span class="status-dot"></span> Kitchen Open • Delivering in Sikandra
+  <div class="kitchen-status" id="kitchenStatusBadge">
+    <span class="status-dot"></span>
+    <span id="kitchenStatusText">Kitchen Open • Delivering in Sikandra</span>
   </div>
 </div>
 
@@ -499,55 +523,27 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
 
-<!-- Paneer Makhni Pizza -->
-<div class="food-card" data-category="pizza">
-  <div class="card-image-wrap">
-    <img 
-      src="https://vumdefdhnmvivncaebgd.supabase.co/storage/v1/object/public/night%20kitchen%20image/Makhni%20Pizza.png" 
-      alt="Paneer Makhni Pizza" 
-      loading="lazy"
-    >
-    <span class="food-tag veg">Veg</span>
-  </div>
-
-  <div class="card-body">
-    <h3>Paneer Makhni Pizza</h3>
-
-    <label class="size-label">Select Size & Serving:</label>
-
-    <select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)">
-      <option value="200" data-size="Regular - 1 Person">
-        Regular - ₹200 (1 Person)
-      </option>
-      <option value="300" data-size="Medium - 2 Persons">
-        Medium - ₹300 (2 Persons)
-      </option>
-      <option value="400" data-size="Large - 3 Persons">
-        Large - ₹400 (3 Persons)
-      </option>
-    </select>
-
-    <p class="price">₹200</p>
-
-    <div class="btn-group">
-      <button 
-        class="order-btn cart-btn" 
-        onclick="addToCart('Paneer Makhni Pizza (Regular - 1 Person)',200)"
-      >
-        Add to Cart
-      </button>
-
-      <a 
-        class="order-btn wa-btn" 
-        href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Makhni%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-200"
-      >
-        Order on WhatsApp
-      </a>
+  <!-- Paneer Makhni Pizza -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://vumdefdhnmvivncaebgd.supabase.co/storage/v1/object/public/night%20kitchen%20image/Makhni%20Pizza.png" alt="Paneer Makhni Pizza" loading="lazy">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Paneer Makhni Pizza</h3>
+      <label class="size-label">Select Size & Serving:</label>
+      <select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)">
+        <option value="200" data-size="Regular - 1 Person">Regular - ₹200 (1 Person)</option>
+        <option value="300" data-size="Medium - 2 Persons">Medium - ₹300 (2 Persons)</option>
+        <option value="400" data-size="Large - 3 Persons">Large - ₹400 (3 Persons)</option>
+      </select>
+      <p class="price">₹200</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Paneer Makhni Pizza (Regular - 1 Person)',200)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Makhni%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-200">Order on WhatsApp</a>
+      </div>
     </div>
   </div>
-</div>
-
-  
 
   <!-- Special Paneer Pizza -->
   <div class="food-card" data-category="pizza">
@@ -1251,7 +1247,14 @@ function updatePizza(select) {
 
   const waBtn = card.querySelector(".wa-btn");
   const text = encodeURIComponent(`I want to order ${name} (${size})\nName:\nMobile No:\nAddress:\nPrice-${price}`);
-  waBtn.href = `https://wa.me/917061632122?text=${text}`;
+  const newHref = `https://wa.me/917061632122?text=${text}`;
+  waBtn.dataset.origHref = newHref;
+
+  if (isStoreOpen) {
+    waBtn.href = newHref;
+  } else {
+    waBtn.removeAttribute("href");
+  }
 }
 
 // Toast Alert
@@ -1310,6 +1313,10 @@ function updateCartUI() {
 }
 
 function addToCart(name, price) {
+  if (!isStoreOpen) {
+    alert(closedReason);
+    return;
+  }
   const existing = cart.find(i => i.name === name);
   if (existing) {
     existing.qty++;
@@ -1321,6 +1328,10 @@ function addToCart(name, price) {
 }
 
 function addToCartWithOption(name, selectId) {
+  if (!isStoreOpen) {
+    alert(closedReason);
+    return;
+  }
   const select = document.getElementById(selectId);
   const price = parseInt(select.value, 10);
   const optionText = select.options[select.selectedIndex].text;
@@ -1491,8 +1502,13 @@ async function fetchOrderHistory() {
   `).join("");
 }
 
-// Updated WhatsApp Checkout (Requires Login)
+// Updated WhatsApp Checkout (Requires Login + Store Open)
 async function checkoutWhatsApp() {
+  if (!isStoreOpen) {
+    alert(closedReason);
+    return;
+  }
+
   if (cart.length === 0) {
     alert("Aapka cart khali hai!");
     return;
@@ -1529,6 +1545,100 @@ async function checkoutWhatsApp() {
   let msg = `🛒 *NEW ORDER - NIGHT KITCHEN*\n\n${orderItems}\n\n💰 *Total Amount: ₹${total}*\n\n👤 *Customer:* ${currentUser.name} (${contactInfo})${emailInfo}\n🏠 *Delivery Address:* ${address}`;
   window.open(`https://wa.me/917061632122?text=${encodeURIComponent(msg)}`, "_blank");
 }
+
+
+/* =========================================================
+   2:00 PM - 9:00 PM AUTO TIMING + FESTIVAL / MANUAL OVERRIDE
+========================================================= */
+let isStoreOpen = true;
+let closedReason = "Kitchen Closed • Opens at 2:00 PM";
+
+const OPEN_HOUR = 14;  // 2:00 PM (14:00)
+const CLOSE_HOUR = 21; // 9:00 PM (21:00)
+
+function getISTHour() {
+  const now = new Date();
+  const istTime = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  return istTime.getHours() + (istTime.getMinutes() / 60);
+}
+
+async function checkStoreStatus() {
+  const currentHour = getISTHour();
+  let mode = "auto";
+  let dbCustomMsg = "";
+
+  // 1. Supabase se current mode fetch karein
+  try {
+    const { data, error } = await supabaseClient
+      .from('store_settings')
+      .select('status_mode, custom_message')
+      .eq('id', 1)
+      .single();
+
+    if (!error && data) {
+      mode = data.status_mode;
+      dbCustomMsg = data.custom_message;
+    }
+  } catch (err) {
+    console.log("Supabase settings fetch failed, falling back to auto timer.");
+  }
+
+  // 2. Mode ke hisaab se Open/Close decide karein
+  if (mode === "force_open") {
+    // Festival mode: Time kuch bhi ho, kitchen open rahega
+    isStoreOpen = true;
+  } else if (mode === "force_closed") {
+    // Emergency close mode: Time kuch bhi ho, kitchen band rahega
+    isStoreOpen = false;
+    closedReason = dbCustomMsg || "Kitchen Closed Today";
+  } else {
+    // 'auto' mode: 2:00 PM se 9:00 PM tak open
+    if (currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR) {
+      isStoreOpen = true;
+    } else {
+      isStoreOpen = false;
+      closedReason = "Kitchen Closed • Opens at 2:00 PM";
+    }
+  }
+
+  updateStoreUI();
+}
+
+function updateStoreUI() {
+  const badge = document.getElementById("kitchenStatusBadge");
+  const statusText = document.getElementById("kitchenStatusText");
+
+  if (!isStoreOpen) {
+    // CLOSED UI
+    badge.classList.add("closed");
+    statusText.textContent = closedReason;
+
+    document.querySelectorAll(".cart-btn, .wa-btn").forEach(btn => {
+      btn.classList.add("btn-disabled");
+      if (btn.classList.contains("cart-btn")) btn.textContent = "Closed";
+      if (btn.classList.contains("wa-btn")) {
+        if (!btn.dataset.origHref) btn.dataset.origHref = btn.getAttribute("href");
+        btn.removeAttribute("href");
+      }
+    });
+  } else {
+    // OPEN UI
+    badge.classList.remove("closed");
+    statusText.textContent = "Kitchen Open • Delivering in Sikandra";
+
+    document.querySelectorAll(".cart-btn, .wa-btn").forEach(btn => {
+      btn.classList.remove("btn-disabled");
+      if (btn.classList.contains("cart-btn")) btn.textContent = "Add to Cart";
+      if (btn.classList.contains("wa-btn") && btn.dataset.origHref) {
+        btn.setAttribute("href", btn.dataset.origHref);
+      }
+    });
+  }
+}
+
+// Page load hote hi check karein aur har 30 second mein refresh karein
+checkStoreStatus();
+setInterval(checkStoreStatus, 30000);
 </script>
 </body>
 </html>
