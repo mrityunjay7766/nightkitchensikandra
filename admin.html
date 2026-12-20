@@ -3,627 +3,649 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Night Kitchen Sikandra | Best Late Night Food Delivery in Sikandra</title>
-<meta name="description" content="Night Kitchen Sikandra: Fresh & hot food delivery. Fast WhatsApp orders in Sikandra.">
-<link rel="canonical" href="https://nightkitchensikandra.netlify.app/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap">
+<meta name="robots" content="noindex, nofollow">
+<title>Night Kitchen Sikandra — Live Admin Panel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-
 <style>
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #0d0d0d, #1a1a1a); color: white; overflow-x: hidden; padding-bottom: 75px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #0d0d0d; color: #fff; padding: 16px; }
 
-.header-container { perspective: 1000px; text-align: center; padding: 22px 15px 12px; position: sticky; top: 0; background: #0d0d0d; z-index: 100; transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; border-bottom: 1px solid #1f1f1f; }
-.header-top-row { display: flex; justify-content: center; align-items: center; width: 100%; position: relative; }
-.header-top-row h1 { font-family: 'Orbitron', sans-serif; font-size: 2.2em; color: #00ffff; text-transform: uppercase; letter-spacing: 4px; animation: rotateText 8s linear infinite; text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; margin: 0; }
-.auth-header-btn { position: absolute; right: 0; background: #1a1a1a; color: #00ffff; border: 1px solid #00ffff; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s; white-space: nowrap; }
-.auth-header-btn:hover { background: #00ffff; color: #000; }
+/* Login Gate */
+.admin-login-wrap { max-width: 360px; margin: 90px auto; background: #161616; border: 2px solid #00ffff; border-radius: 16px; padding: 24px; text-align: center; }
+.admin-login-wrap h2 { color: #00ffff; margin-top: 0; }
+.admin-login-wrap input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #444; background: #222; color: #fff; font-size: 14px; margin-bottom: 12px; }
+.admin-login-wrap input:focus { outline: none; border-color: #00ffff; }
+.btn-primary { width: 100%; padding: 12px; background: #00ffff; color: #000; border: none; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.login-err { color: #ff5252; font-size: 13px; margin-top: 10px; min-height: 18px; }
+.forgot-link { display: inline-block; margin-top: 12px; color: #00ffff; font-size: 13px; text-decoration: none; cursor: pointer; }
+.forgot-link:hover { text-decoration: underline; }
 
-.kitchen-status { display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 255, 128, 0.1); border: 1px solid rgba(0, 255, 128, 0.3); color: #00ff80; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 8px; }
-.status-dot { width: 8px; height: 8px; background: #00ff80; border-radius: 50%; box-shadow: 0 0 8px #00ff80; animation: pulseDot 1.5s infinite; }
-.kitchen-status.closed { background: rgba(255, 68, 68, 0.15); border-color: rgba(255, 68, 68, 0.4); color: #ff4444; }
-.kitchen-status.closed .status-dot { background: #ff4444; box-shadow: 0 0 8px #ff4444; animation: none; }
-.btn-disabled { background: #333 !important; color: #777 !important; border: 1px solid #444 !important; pointer-events: none; cursor: not-allowed; opacity: 0.7; }
+/* Header */
+.top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #161616; padding: 14px 18px; border-radius: 14px; border: 1px solid #2b2b2b; margin-bottom: 14px; }
+.top-bar h1 { margin: 0; font-size: 20px; color: #00ffff; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill-btn { background: #222; border: 1px solid #00ffff; color: #00ffff; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.pill-btn:hover { background: #00ffff; color: #000; }
 
-@keyframes pulseDot { 0% { transform: scale(0.9); opacity: 0.6; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.9); opacity: 0.6; } }
-.header-container.shrink { padding: 8px 15px; }
-.header-container.shrink h1 { transform: scale(0.7); }
-.header-container.shrink .kitchen-status { display: none; }
+/* View Switcher */
+.view-switcher { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.v-btn { background: #161616; border: 1px solid #333; color: #ccc; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; }
+.v-btn.active { background: #00ffff; color: #000; border-color: #00ffff; }
 
-.hamburger-btn { display: none; position: absolute; left: 0; background: none; border: 2px solid #00ffff; border-radius: 8px; padding: 10px; cursor: pointer; z-index: 200; width: 44px; height: 44px; align-items: center; justify-content: center; }
-.hamburger-btn span { display: block; width: 22px; height: 3px; background: #00ffff; margin: 3px 0; border-radius: 2px; }
+/* Date Switcher Bar */
+.date-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #161616; border: 1px solid #2b2b2b; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.date-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.d-btn { background: #222; border: 1px solid #444; color: #ccc; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.d-btn.active { background: #00ffff; color: #000; border-color: #00ffff; }
+.date-picker-input { background: #222; border: 1px solid #00ffff; color: #fff; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: bold; color-scheme: dark; cursor: pointer; }
 
-.mobile-nav-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 300; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; }
-.mobile-nav-overlay.active { display: flex; }
-.mobile-nav-close { position: absolute; top: 20px; right: 20px; background: none; border: 2px solid #00ffff; color: #00ffff; font-size: 28px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.mobile-nav-overlay a { display: flex; align-items: center; gap: 12px; color: #00ffff; text-decoration: none; font-size: 18px; padding: 14px 28px; border: 1px solid rgba(0, 255, 255, 0.3); border-radius: 12px; width: 100%; max-width: 300px; background: rgba(0, 255, 255, 0.05); }
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.stat-card { background: #161616; border: 1px solid #2b2b2b; border-radius: 12px; padding: 14px; }
+.stat-label { font-size: 12px; color: #aaa; }
+.stat-val { font-size: 22px; font-weight: bold; color: #00ff80; margin-top: 4px; }
 
-@keyframes rotateText { 0% { transform: rotateY(0deg) rotateX(0deg); } 25% { transform: rotateY(10deg) rotateX(-5deg); } 50% { transform: rotateY(-10deg) rotateX(5deg); } 75% { transform: rotateY(5deg) rotateX(-3deg); } 100% { transform: rotateY(0deg) rotateX(0deg); } }
+/* Store Control Bar */
+.store-control-bar { background: #161616; border: 1px solid #2b2b2b; border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.mode-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.mode-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #ccc; font-size: 12px; font-weight: bold; cursor: pointer; }
+.mode-btn.active { border-color: #00ffff; background: rgba(0,255,255,0.15); color: #00ffff; }
 
-.search-container { text-align: center; padding: 16px 15px 8px; }
-.search-container input { width: 100%; max-width: 600px; padding: 12px 20px; border: 2px solid #00ffff; border-radius: 25px; background-color: #1a1a1a; color: #00ffff; font-size: 15px; box-shadow: 0 0 10px rgba(0,255,255,0.4); }
+/* Status Filter Tabs */
+.filter-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }
+.f-tab { background: #1a1a1a; border: 1px solid #333; color: #ccc; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+.f-tab.active { background: #00ffff; color: #000; border-color: #00ffff; }
 
-.category-container { position: sticky; top: 72px; background: #0d0d0d; z-index: 90; display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; scrollbar-width: none; border-bottom: 1px solid #222; }
-.category-container::-webkit-scrollbar { display: none; }
-.cat-chip { background: #1a1a1a; color: #fff; border: 1px solid rgba(0, 255, 255, 0.3); padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
-.cat-chip.active, .cat-chip:hover { background: #00ffff; color: #000; box-shadow: 0 0 8px rgba(0, 255, 255, 0.6); }
+/* Date Group Header */
+.day-group { margin-bottom: 22px; }
+.day-group-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: #1c1c1c; border-left: 4px solid #00ffff; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+.day-group-title { font-weight: bold; color: #00ffff; font-size: 14px; }
+.day-group-meta { font-size: 12px; color: #00ff80; font-weight: bold; }
 
-.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; }
-.food-card { backdrop-filter: blur(10px); background: rgba(26, 26, 26, 0.9); border-radius: 16px; box-shadow: 0px 4px 12px rgba(0,0,0,0.5); overflow: hidden; text-align: center; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; }
-.food-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,255,255,0.3); }
-.food-card .card-image-wrap { position: relative; overflow: hidden; }
-.food-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+/* Orders Grid */
+.orders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+.order-card { background: #161616; border: 1px solid #333; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.order-card.new-pending { border: 2px solid #ffc107; box-shadow: 0 0 15px rgba(255,193,7,0.25); }
+.order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.order-id { font-weight: bold; color: #00ffff; font-size: 15px; }
+.pay-badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+.pay-UPI { background: rgba(0,255,255,0.15); color: #00ffff; border: 1px solid #00ffff; }
+.pay-COD { background: rgba(0,255,128,0.15); color: #00ff80; border: 1px solid #00ff80; }
 
-.food-tag { position: absolute; top: 10px; left: 10px; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; z-index: 2; }
-.food-tag.veg { background: #00c853; color: #fff; border: 1px solid #00e676; }
-.food-tag.nonveg { background: #d50000; color: #fff; border: 1px solid #ff1744; }
-.food-tag.drink { background: #2196f3; color: #fff; border: 1px solid #42a5f5; }
+.cust-box { background: #1f1f1f; padding: 10px; border-radius: 8px; margin: 8px 0; font-size: 13px; line-height: 1.4; }
+.items-box { background: #111; padding: 10px; border-radius: 8px; font-size: 13px; white-space: pre-line; line-height: 1.5; color: #eee; margin-bottom: 10px; border: 1px solid #262626; }
+.action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.act-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; min-width: 110px; }
+.btn-accept { background: #00ffff; color: #000; }
+.btn-dispatch { background: #ab47bc; color: #fff; }
+.btn-deliver { background: #00c853; color: #fff; }
+.btn-cancel { background: #333; color: #ff5252; border: 1px solid #ff5252; flex: 0.4; min-width: 75px; }
+.call-link { display: inline-block; background: #25D366; color: #fff; text-decoration: none; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; margin-left: 6px; }
 
-.stock-badge-overlay { position: absolute; top: 10px; right: 10px; z-index: 3; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; display: none; }
-.stock-badge-overlay.oos { display: inline-block; background: #d50000; color: #fff; }
-.stock-badge-overlay.soon { display: inline-block; background: #ffc107; color: #000; }
-.food-card.stock-disabled { opacity: 0.62; }
-.food-card.stock-disabled .cart-btn, .food-card.stock-disabled .wa-btn { background: #333 !important; color: #aaa !important; border: 1px solid #555 !important; pointer-events: none; }
-.stock-note-line { font-size: 11.5px; color: #ffc107; margin: 0 0 8px; display: none; }
-
-.card-body { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-.food-card h3 { margin: 0 0 6px 0; font-size: 17px; color: #00ffff; }
-.price { font-size: 18px; color: #00ff00; font-weight: bold; margin: 4px 0 10px 0; }
-.price .half { color: lightgreen; }
-.price .full { color: #ff5252; }
-
-.order-btn { background: #00ffff; color: #000; padding: 12px 16px; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; font-size: 15px; font-weight: bold; display: block; width: 100%; margin: 4px 0; transition: 0.2s; text-align: center; }
-.order-btn:hover { background: #00cccc; }
-.wa-btn { background: #25D366; color: #fff; }
-.wa-btn:hover { background: #1da851; }
-.btn-group { display: flex; flex-direction: column; gap: 6px; }
-.select-option, .size-dropdown { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 2px solid #ffcc00; background: #fff; color: #000; cursor: pointer; font-size: 14px; }
-.size-label { font-size: 0.8rem; color: #aaa; font-weight: bold; }
-
-.payment-section { background: #1a1a1a; margin: 20px; padding: 20px; text-align: center; border-radius: 14px; }
-.payment-section img { width: 180px; margin-top: 10px; }
-footer { background: #0d0d0d; text-align: center; padding: 15px; color: #00ffff; font-size: 13px; border-top: 1px solid #222; }
-.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 10px; }
-.footer-links a { color: white; text-decoration: none; font-size: 13px; }
-
-.floating-cart-bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%) translateY(100px); width: calc(100% - 24px); max-width: 500px; background: #00ffff; color: #000; padding: 12px 18px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 20px rgba(0, 255, 255, 0.5); cursor: pointer; z-index: 1000; transition: transform 0.3s ease; }
-.floating-cart-bar.active { transform: translateX(-50%) translateY(0); }
-.bar-left { display: flex; flex-direction: column; }
-.bar-count { font-size: 12px; font-weight: 700; text-transform: uppercase; }
-.bar-total { font-size: 18px; font-weight: 900; }
-.bar-action { font-weight: bold; font-size: 15px; }
-
-.cart-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); z-index: 1500; justify-content: center; align-items: flex-end; }
-.cart-modal-overlay.open { display: flex; }
-.cart-modal { background: #141414; border-top: 2px solid #00ffff; border-radius: 20px 20px 0 0; width: 100%; max-width: 500px; max-height: 80vh; display: flex; flex-direction: column; padding: 20px; }
-.cart-modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #222; }
-.cart-modal-header h3 { margin: 0; color: #00ffff; font-size: 18px; }
-.close-cart-btn, .close-btn { background: none; border: none; color: #aaa; font-size: 26px; cursor: pointer; }
-.cart-items-container { overflow-y: auto; max-height: 280px; margin: 12px 0; list-style: none; padding: 0; }
-.cart-item-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.cart-item-name { flex: 1; font-size: 14px; }
-.cart-item-price { color: #00ff00; font-weight: bold; font-size: 14px; }
-.cart-stepper { display: flex; align-items: center; gap: 6px; }
-.cart-qty-btn { background: none; border-radius: 6px; cursor: pointer; font-weight: bold; width: 28px; height: 28px; }
-.cart-qty-btn.minus { color: #ff4444; border: 1px solid #ff4444; }
-.cart-qty-btn.plus { color: #00ffff; border: 1px solid #00ffff; }
-.customer-inputs input { width: 100%; background: #222; border: 1px solid #444; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
-
-.cart-toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(30px); background: rgba(0, 255, 255, 0.95); color: #000; padding: 10px 20px; border-radius: 30px; font-weight: bold; font-size: 14px; z-index: 2500; opacity: 0; transition: all 0.3s ease; pointer-events: none; }
-.cart-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center; padding: 15px; }
-.modal-overlay.open { display: flex; }
-.modal-box { background: #141414; border: 2px solid #00ffff; border-radius: 16px; width: 100%; max-width: 420px; padding: 22px; max-height: 90vh; overflow-y: auto; }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.modal-header h3 { margin: 0; color: #00ffff; }
-.form-group { display: flex; flex-direction: column; gap: 10px; }
-.form-group input { background: #222; border: 1px solid #444; color: #fff; padding: 12px; border-radius: 8px; font-size: 14px; }
-.google-auth-btn { background: #fff; color: #333; border: none; width: 100%; padding: 11px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-.history-item { background: #1e1e1e; padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #333; }
-
-@media (max-width: 768px) {
-  .hamburger-btn { display: flex; }
-  .header-top-row h1 { font-size: 1.5em; }
-  .auth-header-btn { font-size: 11px; padding: 6px 10px; }
-  .menu { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; padding: 12px; }
-  .food-card img { height: 140px; }
-}
+/* Menu Stock Manager */
+.menu-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: #161616; border: 1px solid #2b2b2b; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.menu-search { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; font-size: 13px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+.menu-card { background: #161616; border: 1px solid #333; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.menu-name { font-size: 15px; font-weight: bold; color: #fff; }
+.menu-meta { font-size: 12px; color: #aaa; margin-top: 2px; }
+.stock-badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; white-space: nowrap; }
+.st-available { background: rgba(0,255,128,0.15); color: #00ff80; border: 1px solid #00ff80; }
+.st-out_of_stock { background: rgba(255,82,82,0.15); color: #ff5252; border: 1px solid #ff5252; }
+.st-coming_soon { background: rgba(255,193,7,0.15); color: #ffc107; border: 1px solid #ffc107; }
+.stock-note-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #383838; background: #111; color: #eee; font-size: 12px; }
+.stock-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.s-btn { padding: 8px 6px; border-radius: 8px; border: 1px solid #444; background: #222; color: #ddd; font-size: 11px; font-weight: bold; cursor: pointer; }
+.s-btn.active-avail { background: #00c853; color: #fff; border-color: #00c853; }
+.s-btn.active-oos { background: #ff5252; color: #fff; border-color: #ff5252; }
+.s-btn.active-soon { background: #ffc107; color: #000; border-color: #ffc107; }
 </style>
 </head>
 <body>
 
-<div class="mobile-nav-overlay" id="mobileNav">
-  <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
-  <a href="#" onclick="scrollToSection('.menu'); closeMobileNav();">🍕 Menu</a>
-  <a href="#" onclick="scrollToSection('.payment-section'); closeMobileNav();">💳 Payment</a>
-  <a href="admin.html">⚙️ Admin Panel</a>
+<div class="admin-login-wrap" id="loginGate">
+  <h2>🔐 Night Kitchen Admin</h2>
+  <p style="color:#aaa; font-size:13px;">Sign in with your Admin Email &amp; Password</p>
+  <input type="email" id="adminEmailInput" placeholder="Admin Email" autocomplete="username">
+  <input type="password" id="adminPassInput" placeholder="Password" autocomplete="current-password" onkeyup="if(event.key==='Enter') unlockAdmin()">
+  <button class="btn-primary" id="unlockBtn" onclick="unlockAdmin()">Sign In</button>
+  <div>
+    <a href="javascript:void(0)" class="forgot-link" onclick="forgotPassword()">Forgot Password?</a>
+  </div>
+  <div class="login-err" id="loginError"></div>
 </div>
 
-<div class="header-container">
-  <div class="header-top-row">
-    <button class="hamburger-btn" onclick="openMobileNav()" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <h1>NIGHT KITCHEN</h1>
-    <button class="auth-header-btn" id="authBtn" onclick="handleAuthHeaderClick()">Login</button>
-  </div>
-  <div class="kitchen-status" id="kitchenStatusBadge">
-    <span class="status-dot"></span>
-    <span id="kitchenStatusText">Kitchen Open • Delivering in Sikandra</span>
-  </div>
-</div>
-
-<div class="search-container">
-  <input type="text" id="menu-search" onkeyup="filterMenu()" placeholder="Search food (e.g. Pizza, Roll, Chowmein)...">
-</div>
-
-<div class="category-container">
-  <button class="cat-chip active" onclick="filterCategory('all', this)">All Items</button>
-  <button class="cat-chip" onclick="filterCategory('pizza', this)">🍕 Pizzas</button>
-  <button class="cat-chip" onclick="filterCategory('chinese', this)">🍜 Chinese & Chowmein</button>
-  <button class="cat-chip" onclick="filterCategory('rolls', this)">🌯 Rolls & Snacks</button>
-  <button class="cat-chip" onclick="filterCategory('biryani', this)">🍚 Biryani & Meal</button>
-  <button class="cat-chip" onclick="filterCategory('cake', this)">🎂 Cakes</button>
-  <button class="cat-chip" onclick="filterCategory('drinks', this)">🥤 Drinks</button>
-</div>
-
-<section class="menu">
-  <div class="food-card" data-category="rolls" data-menu-id="butter-sandwich">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/HxL3wVkt/sndwith.avif" alt="Butter Sandwich" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Butter Sandwich</h3><p class="stock-note-line"></p><p class="price">₹79</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Butter Sandwich', 79)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Butter%20Sandwich%0APrice-79" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="margherita-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/y6cDh7YV/Whats-App-Image-2026-03-02-at-20-45-51.jpg" alt="Margherita Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Margherita Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Margherita Pizza" onchange="updatePizza(this)"><option value="119" data-size="Regular - 1 Person">Regular - ₹119</option><option value="199" data-size="Medium - 2 Persons">Medium - ₹199</option><option value="290" data-size="Large - 3 Persons">Large - ₹290</option></select><p class="price">₹119</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Margherita Pizza (Regular - 1 Person)',119)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Margherita%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-119">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="corn-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/rpMTrTx4/Screenshot-2026-04-14-141443.png" alt="Corn Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Corn Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Corn Pizza" onchange="updatePizza(this)"><option value="139" data-size="Regular - 1 Person">Regular - ₹139</option><option value="220" data-size="Medium - 2 Persons">Medium - ₹220</option><option value="290" data-size="Large - 3 Persons">Large - ₹290</option></select><p class="price">₹139</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Corn Pizza (Regular - 1 Person)',139)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Corn%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-139">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="onion-capsicum-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/xCnJ57tj/Onion-Capsicum.webp" alt="Onion & Capsicum Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Onion &amp; Capsicum Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Onion & Capsicum Pizza" onchange="updatePizza(this)"><option value="149" data-size="Regular">Regular - ₹149</option><option value="259" data-size="Medium">Medium - ₹259</option></select><p class="price">₹149</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Onion & Capsicum Pizza (Regular)',149)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Onion%20%26%20Capsicum%20Pizza%20%28Regular%29%0APrice-149">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="special-paneer-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/xCh6Rn7K/pizza.avif" alt="Special Paneer Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Special Paneer Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Special Paneer Pizza" onchange="updatePizza(this)"><option value="149" data-size="Regular - 1 Person">Regular - ₹149</option><option value="250" data-size="Medium - 2 Persons">Medium - ₹250</option><option value="330" data-size="Large - 3 Persons">Large - ₹330</option></select><p class="price">₹149</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Special Paneer Pizza (Regular - 1 Person)',149)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Special%20Paneer%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-149">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="makhani-corn-cheese">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/B64LpyMQ/Sweet-Corn-Makhani-Pizza.webp" alt="Makhani Corn & Cheese" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Makhani Corn &amp; Cheese</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Makhani Corn & Cheese" onchange="updatePizza(this)"><option value="159" data-size="Regular">Regular - ₹159</option><option value="279" data-size="Medium">Medium - ₹279</option></select><p class="price">₹159</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Makhani Corn & Cheese (Regular)',159)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Makhani%20Corn%20%26%20Cheese%20%28Regular%29%0APrice-159">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="double-cheese-margherita">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/Ssk2d5DK/4-double-cheese.webp" alt="Double Cheese Margherita" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Double Cheese Margherita</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Double Cheese Margherita" onchange="updatePizza(this)"><option value="169" data-size="Regular">Regular - ₹169</option><option value="289" data-size="Medium">Medium - ₹289</option></select><p class="price">₹169</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Double Cheese Margherita (Regular)',169)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Double%20Cheese%20Margherita%20%28Regular%29%0APrice-169">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="paneer-onion-classic">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/DZnJ6DBw/Paneer-and-Onion-Pizza.webp" alt="Paneer & Onion Classic" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paneer &amp; Onion Classic</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Paneer & Onion Classic" onchange="updatePizza(this)"><option value="169" data-size="Regular">Regular - ₹169</option><option value="289" data-size="Medium">Medium - ₹289</option></select><p class="price">₹169</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Paneer & Onion Classic (Regular)',169)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20%26%20Onion%20Classic%20%28Regular%29%0APrice-169">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="peppy-paneer-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/7YCw1VN6/Whats-App-Image-2026-03-02-at-20-57-56.jpg" alt="Peppy Paneer Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Peppy Paneer Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Peppy Paneer Pizza" onchange="updatePizza(this)"><option value="169" data-size="Regular - 1 Person">Regular - ₹169</option><option value="270" data-size="Medium - 2 Persons">Medium - ₹270</option><option value="320" data-size="Large - 3 Persons">Large - ₹320</option></select><p class="price">₹169</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Peppy Paneer Pizza (Regular - 1 Person)',169)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Peppy%20Paneer%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-169">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="veggie-paradise-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/FHBSWDtd/Whats-App-Image-2026-03-02-at-20-54-42.jpg" alt="Veggie Paradise Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Veggie Paradise Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Veggie Paradise Pizza" onchange="updatePizza(this)"><option value="170" data-size="Regular - 1 Person">Regular - ₹170</option><option value="289" data-size="Medium - 2 Persons">Medium - ₹289</option><option value="390" data-size="Large - 3 Persons">Large - ₹390</option></select><p class="price">₹170</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Veggie Paradise Pizza (Regular - 1 Person)',170)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veggie%20Paradise%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-170">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="paneer-corn-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/CxpMFQ3Q/Chat-GPT-Image-Mar-2-2026-11-02-24-PM.jpg" alt="Paneer Corn Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paneer Corn Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Paneer Corn Pizza" onchange="updatePizza(this)"><option value="170" data-size="Regular - 1 Person">Regular - ₹170</option><option value="260" data-size="Medium - 2 Persons">Medium - ₹260</option><option value="390" data-size="Large - 3 Persons">Large - ₹390</option></select><p class="price">₹170</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Paneer Corn Pizza (Regular - 1 Person)',170)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Corn%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-170">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="mexican-green-wave-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/sx1dQghf/Whats-App-Image-2026-03-08-at-12-29-40.jpg" alt="Mexican Green Wave Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Mexican Green Wave Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Mexican Green Wave Pizza" onchange="updatePizza(this)"><option value="179" data-size="Regular - 1 Person">Regular - ₹179</option><option value="240" data-size="Medium - 2 Persons">Medium - ₹240</option><option value="310" data-size="Large - 3 Persons">Large - ₹310</option></select><p class="price">₹179</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Mexican Green Wave Pizza (Regular - 1 Person)',179)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Mexican%20Green%20Wave%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-179">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="spicy-triple-tango">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/vBbghj3T/spicy-triple-tango.webp" alt="Spicy Triple Tango" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Spicy Triple Tango</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Spicy Triple Tango" onchange="updatePizza(this)"><option value="179" data-size="Regular">Regular - ₹179</option><option value="299" data-size="Medium">Medium - ₹299</option></select><p class="price">₹179</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Spicy Triple Tango (Regular)',179)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Spicy%20Triple%20Tango%20%28Regular%29%0APrice-179">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="olive-jalapeno-zinger">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/qR4hwYjg/Olive-Jalapeno-zinger.webp" alt="Olive & Jalapeno Zinger" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Olive &amp; Jalapeño Zinger</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Olive & Jalapeno Zinger" onchange="updatePizza(this)"><option value="179" data-size="Regular">Regular - ₹179</option><option value="299" data-size="Medium">Medium - ₹299</option></select><p class="price">₹179</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Olive & Jalapeno Zinger (Regular)',179)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Olive%20%26%20Jalapeno%20Zinger%20%28Regular%29%0APrice-179">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="mushroom-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/XqqDLn57/mashroom-pizza.jpg" alt="Mushroom Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Mushroom Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Mushroom Pizza" onchange="updatePizza(this)"><option value="180" data-size="Regular - 1 Person">Regular - ₹180</option><option value="250" data-size="Medium - 2 Persons">Medium - ₹250</option><option value="420" data-size="Large - 3 Persons">Large - ₹420</option></select><p class="price">₹180</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Mushroom Pizza (Regular - 1 Person)',180)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Mushroom%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-180">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="farmhouse-special">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/rmM0jbQd/farmhouse-special.webp" alt="Farmhouse Special" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Farmhouse Special</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Farmhouse Special" onchange="updatePizza(this)"><option value="199" data-size="Regular">Regular - ₹199</option><option value="329" data-size="Medium">Medium - ₹329</option></select><p class="price">₹199</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Farmhouse Special (Regular)',199)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Farmhouse%20Special%20%28Regular%29%0APrice-199">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="creamy-white-sauce-pizza">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/qR4hwYjz/creamy-white-sauce.webp" alt="Creamy White Sauce Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Creamy White Sauce Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Creamy White Sauce Pizza" onchange="updatePizza(this)"><option value="199" data-size="Regular">Regular - ₹199</option><option value="329" data-size="Medium">Medium - ₹329</option></select><p class="price">₹199</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Creamy White Sauce Pizza (Regular)',199)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Creamy%20White%20Sauce%20Pizza%20%28Regular%29%0APrice-199">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="makhani-mushroom-delight">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/zB7Lcjcz/makhni-Mushroom-delight.webp" alt="Makhani Mushroom Delight" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Makhani Mushroom Delight</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Makhani Mushroom Delight" onchange="updatePizza(this)"><option value="199" data-size="Regular">Regular - ₹199</option><option value="339" data-size="Medium">Medium - ₹339</option></select><p class="price">₹199</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Makhani Mushroom Delight (Regular)',199)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Makhani%20Mushroom%20Delight%20%28Regular%29%0APrice-199">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="paneer-makhni-pizza">
-    <div class="card-image-wrap"><img src="https://vumdefdhnmvivncaebgd.supabase.co/storage/v1/object/public/night%20kitchen%20image/Makhni%20Pizza.png" alt="Paneer Makhni Pizza" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paneer Makhni Pizza</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)"><option value="200" data-size="Regular - 1 Person">Regular - ₹200</option><option value="300" data-size="Medium - 2 Persons">Medium - ₹300</option><option value="400" data-size="Large - 3 Persons">Large - ₹400</option></select><p class="price">₹200</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Paneer Makhni Pizza (Regular - 1 Person)',200)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Makhni%20Pizza%20%28Regular%20-%201%20Person%29%0APrice-200">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="fiery-paneer-jalapeno">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/G2KB5Q5c/Fiery-Paneer-Jalapeno-Pizza.webp" alt="Fiery Paneer & Jalapeno" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Fiery Paneer &amp; Jalapeño</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Fiery Paneer & Jalapeno" onchange="updatePizza(this)"><option value="209" data-size="Regular">Regular - ₹209</option><option value="349" data-size="Medium">Medium - ₹349</option></select><p class="price">₹209</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Fiery Paneer & Jalapeno (Regular)',209)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Fiery%20Paneer%20%26%20Jalapeno%20%28Regular%29%0APrice-209">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="shahi-paneer-mushroom-makhani">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/QtmBybyd/shahi-Paneer-mushroom-Makhani-Pizza.webp" alt="Shahi Paneer & Mushroom Makhani" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Shahi Paneer &amp; Mushroom Makhani</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Shahi Paneer & Mushroom Makhani" onchange="updatePizza(this)"><option value="229" data-size="Regular">Regular - ₹229</option><option value="379" data-size="Medium">Medium - ₹379</option></select><p class="price">₹229</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Shahi Paneer & Mushroom Makhani (Regular)',229)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Shahi%20Paneer%20%26%20Mushroom%20Makhani%20%28Regular%29%0APrice-229">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="pizza" data-menu-id="night-kitchen-loaded-special">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/hjsJ5r54/Loaded-Special-Pizza-Delight.webp" alt="Night Kitchen Loaded Special" decoding="async"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Night Kitchen Loaded Special</h3><p class="stock-note-line"></p><label class="size-label">Select Size:</label><select class="size-dropdown" data-name="Night Kitchen Loaded Special" onchange="updatePizza(this)"><option value="239" data-size="Regular">Regular - ₹239</option><option value="399" data-size="Medium">Medium - ₹399</option></select><p class="price">₹239</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Night Kitchen Loaded Special (Regular)',239)">Add to Cart</button><a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Night%20Kitchen%20Loaded%20Special%20%28Regular%29%0APrice-239">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="drinks" data-menu-id="red-bull-energy-drink">
-    <div class="card-image-wrap"><img src="https://imgs.search.brave.com/W6yT71R08cZrcOWqQ16sRemUm4Qa1jEpwq0etjYIiHs/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTFCcDMwQ1IzSUwu/anBn" alt="Red Bull Energy Drink" loading="lazy"><span class="food-tag drink">Drink</span></div>
-    <div class="card-body"><h3>Red Bull Energy Drink</h3><p class="stock-note-line"></p><p class="price">₹125</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Red Bull 250ml', 125)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Red%20Bull%20%28250ml%29%0APrice-125" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="rolls" data-menu-id="veg-burger">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/Qt2tFxCw/VEG-BURGER2.jpg" alt="Veg Burger" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Veg Burger</h3><p class="stock-note-line"></p><p class="price">₹118 (2 pcs)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Veg Burger (2 pcs)', 118)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veg%20Burger%20%282%20pcs%29%0APrice-118" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="cake" data-menu-id="pre-made-cake">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/rsS6n3QC/cake-classic1.jpg" alt="Pre Made Cake" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Pre Made Cake</h3><p class="stock-note-line"></p><p class="price">₹220</p><select id="Cake-option" class="select-option"><option value="220">One Pound - ₹220</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Pre-Made Cake', 'Cake-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Pre%20Made%20Cake%0APrice-220" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="cake" data-menu-id="custom-design-cake">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/sft0RCdb/night-kitchen-cake.png" alt="Custom Design Cake" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>मनपसंद डिज़ाइन केक</h3><p class="stock-note-line"></p><p class="price" id="custom-cake-price">₹250</p><select id="Cake1-option" class="select-option" onchange="document.getElementById('custom-cake-price').innerText = '₹' + this.value"><option value="250">One Pound - ₹250</option><option value="480">Two Pound - ₹480</option><option value="699">Three Pound - ₹699</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Custom Design Cake', 'Cake1-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Custom%20Design%20Cake" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="rolls" data-menu-id="kurkure-momos">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/2S42KhT2/09.jpg" alt="Kurkure Momos" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Kurkure Momos</h3><p class="stock-note-line"></p><p class="price">₹60 (6 Pcs)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Kurkure Momos (6 Pcs)', 60)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veg%20Kurkure%20Momos%0APrice-60" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="rolls" data-menu-id="egg-roll">
-    <div class="card-image-wrap"><img src="https://www.bigbasket.com/media/uploads/recipe/w-l/3684_1_1.jpg" alt="Egg Roll" loading="lazy"><span class="food-tag nonveg">Non-Veg</span></div>
-    <div class="card-body"><h3>Egg Roll</h3><p class="stock-note-line"></p><p class="price">₹70 (Double Egg)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Egg Roll (Double Egg)', 70)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Egg%20Roll%0APrice-70" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="rolls" data-menu-id="paneer-roll">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/qvhLSN5C/paneer-roll-1.jpg" alt="Paneer Roll" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paneer Roll</h3><p class="stock-note-line"></p><p class="price">₹100</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Paneer Roll', 100)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Roll%0APrice-100" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="rolls" data-menu-id="veg-roll">
-    <div class="card-image-wrap"><img src="https://i.ytimg.com/vi/8vfTcJZ7E3Y/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDhc6H64vjSUl4xx6Xx33tghGEO8w" alt="Veg Roll" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Veg Roll</h3><p class="stock-note-line"></p><p class="price">₹50 (1 pc)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Veg Roll', 50)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veg%20Roll%0APrice-50" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="paneer-chowmein">
-    <div class="card-image-wrap"><img src="https://cdn.postimage.me/2026/07/19/paneer-chowmin.jpg" alt="Paneer Chowmein" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paneer Chowmein</h3><p class="stock-note-line"></p><p class="price"><span class="half">₹100 (Half)</span> | <span class="full">₹180 (Full)</span></p><select id="paneer-chowmein-option" class="select-option"><option value="100">Half Plate - ₹100</option><option value="180">Full Plate - ₹180</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Paneer Chowmein','paneer-chowmein-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Chowmein" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="egg-chowmein">
-    <div class="card-image-wrap"><img src="https://hotelramdhanu.com/wp-content/uploads/2025/02/egg-chawmin.jpg" alt="Egg Chowmein" loading="lazy"><span class="food-tag nonveg">Non-Veg</span></div>
-    <div class="card-body"><h3>Egg Chowmein</h3><p class="stock-note-line"></p><p class="price">₹70</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Egg Chowmein', 70)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Egg%20Chowmein%0APrice-70" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="chowmein">
-    <div class="card-image-wrap"><img src="https://images.getrecipekit.com/20221130023757-untitled-design-12-3.png?aspect_ratio=16:9&quality=90" alt="Chowmein" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Chowmein</h3><p class="stock-note-line"></p><p class="price"><span class="half">₹50 (Half)</span> | <span class="full">₹90 (Full)</span></p><select id="chowmein-option" class="select-option"><option value="50">Half Plate - ₹50</option><option value="90">Full Plate - ₹90</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Chowmein','chowmein-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Chowmein" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="mushroom-chilli">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/zB9BF7sX/Chat-GPT-Image-Sep-5-2025-10-27-38-PM.png" alt="Mushroom Chilli" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Mushroom Chilli</h3><p class="stock-note-line"></p><p class="price"><span class="half">₹120 (Half)</span> | <span class="full">₹190 (Full)</span></p><select id="mushroom-chilli-option" class="select-option"><option value="120">Half Plate - ₹120</option><option value="190">Full Plate - ₹190</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Mushroom Chilli','mushroom-chilli-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Mushroom%20Chilli" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="manchurian">
-    <div class="card-image-wrap"><img src="https://www.awesomecuisine.com/wp-content/uploads/2018/07/cabbage_manchurian_dry.jpg" alt="Manchurian" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Manchurian</h3><p class="stock-note-line"></p><p class="price"><span class="half">₹80 (Half)</span> | <span class="full">₹130 (Full)</span></p><select id="Manchurian-option" class="select-option"><option value="80">Half Plate - ₹80</option><option value="130">Full Plate - ₹130</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Manchurian','Manchurian-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Manchurian" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="paneer-chilli">
-    <div class="card-image-wrap"><img src="https://cdn.postimage.me/2026/07/15/paneer-chilli-new.jpg" alt="Paneer Chilli" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paneer Chilli</h3><p class="stock-note-line"></p><p class="price"><span class="half">₹130 (Half)</span> | <span class="full">₹200 (Full)</span></p><select id="paneer-chilli-option" class="select-option"><option value="130">Half Plate - ₹130</option><option value="200">Full Plate - ₹200</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Paneer Chilli','paneer-chilli-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Chilli" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="chinese" data-menu-id="chicken-chilli">
-    <div class="card-image-wrap"><img src="https://cdn.restaurantify.com/assets/img/restaurants/zaika_indian_grill/items/chilli-chicken.jpg" alt="Chicken Chilli" loading="lazy"><span class="food-tag nonveg">Non-Veg</span></div>
-    <div class="card-body"><h3>Chicken Chilli</h3><p class="stock-note-line"></p><p class="price"><span class="half">₹150 (Half)</span> | <span class="full">₹200 (Full)</span></p><select id="chicken-chilli-option" class="select-option"><option value="150">Half Plate - ₹150</option><option value="200">Full Plate - ₹200</option></select><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCartWithOption('Chicken Chilli','chicken-chilli-option')">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Chicken%20Chilli" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="biryani" data-menu-id="paratha">
-    <div class="card-image-wrap"><img src="https://rookiewithacookie.com/wp-content/uploads/2020/05/IMG_2570.jpg" alt="Paratha" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Paratha</h3><p class="stock-note-line"></p><p class="price">₹30 (2 pcs)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Paratha (2 pcs)', 30)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paratha%0APrice-30" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="biryani" data-menu-id="roti">
-    <div class="card-image-wrap"><img src="https://cdn.postimage.me/2026/07/19/roti.jpg" alt="Roti" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Roti</h3><p class="stock-note-line"></p><p class="price">₹12</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Roti', 12)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Roti" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="biryani" data-menu-id="laccha-paratha">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/SsqXh25K/Chat-GPT-Image-Sep-5-2025-11-28-10-PM.png" alt="Laccha Paratha" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Laccha Paratha</h3><p class="stock-note-line"></p><p class="price">₹30 (1 pc)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Laccha Paratha', 30)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Laccha%20Paratha%0APrice-30" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="biryani" data-menu-id="veg-biryani">
-    <div class="card-image-wrap"><img src="https://i.ytimg.com/vi/Do7ZdUodDdw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAEQctXy1aD1723HT7omylxjn4tMQ" alt="Veg Biryani" loading="lazy"><span class="food-tag veg">Veg</span></div>
-    <div class="card-body"><h3>Veg Biryani</h3><p class="stock-note-line"></p><p class="price">₹200 (Full Plate)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Veg Biryani (Full Plate)', 200)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veg%20Biryani%0APrice-200" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-  <div class="food-card" data-category="biryani" data-menu-id="chicken-biryani">
-    <div class="card-image-wrap"><img src="https://i.postimg.cc/SsMzqswv/Chicken-Biryani-Recipe.jpg" alt="Chicken Biryani" loading="lazy"><span class="food-tag nonveg">Non-Veg</span></div>
-    <div class="card-body"><h3>Chicken Biryani</h3><p class="stock-note-line"></p><p class="price">₹250 (Full Plate)</p><div class="btn-group"><button class="order-btn cart-btn" onclick="addToCart('Chicken Biryani (Full Plate)', 250)">Add to Cart</button><a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Chicken%20Biryani%0APrice-250" class="order-btn wa-btn">Order on WhatsApp</a></div></div>
-  </div>
-</section>
-
-<section class="payment-section">
-  <h2>Pay with UPI</h2>
-  <img src="https://i.postimg.cc/mDDwQg38/Whats-App-Image-2025-09-06-at-00-16-04-b319c152.jpg" alt="UPI QR Code">
-</section>
-
-<footer>
-  <div class="footer-links">
-    <a href="https://www.instagram.com/nightkitchen_sikandra/" target="_blank">Instagram</a>
-    <a href="privacy-policy.html">Privacy Policy</a>
-    <a href="terms.html">Terms</a>
-    <a href="delivery-policy.html">Delivery</a>
-  </div>
-  <div>&copy; 2025-2026 Night Kitchen Sikandra</div>
-</footer>
-
-<div class="floating-cart-bar" id="floatingCart" onclick="openCartModal()">
-  <div class="bar-left"><span class="bar-count" id="barItemCount">0 ITEMS</span><span class="bar-total" id="barItemTotal">₹0</span></div>
-  <div class="bar-action">View Cart & Checkout ➔</div>
-</div>
-
-<div class="cart-modal-overlay" id="cartModal">
-  <div class="cart-modal">
-    <div class="cart-modal-header"><h3>Your Food Cart</h3><button class="close-cart-btn" onclick="closeCartModal()">&times;</button></div>
-    <ul class="cart-items-container" id="cartItemsList"></ul>
-    <div class="customer-inputs"><input type="text" id="custAddress" placeholder="Delivery Address / Landmark / Ward No."></div>
-    <div style="display:flex; justify-content:space-between; margin:10px 0; font-size:17px; font-weight:bold;"><span>Grand Total:</span><span style="color:#00ff00;">₹<span id="modalTotal">0</span></span></div>
-    <button class="order-btn" style="background:#25D366; color:#fff;" onclick="checkoutWhatsApp()">Confirm Order on WhatsApp</button>
-  </div>
-</div>
-
-<div class="modal-overlay" id="authModal">
-  <div class="modal-box">
-    <div class="modal-header"><h3 id="authTitle">Login</h3><button class="close-btn" onclick="closeModal('authModal')">&times;</button></div>
-    <div class="form-group">
-      <button type="button" class="google-auth-btn" onclick="signInWithGoogle()">Continue with Google</button>
-      <input type="text" id="authName" placeholder="Full Name" style="display:none;">
-      <input type="tel" id="authPhone" placeholder="Mobile Number (10 digits)" maxlength="10">
-      <input type="password" id="authPass" placeholder="Password">
-      <button class="order-btn" id="authSubmitBtn" onclick="processAuthSubmit()">Sign In</button>
-      <button class="order-btn" style="background:#222; color:#00ffff; border:1px solid #00ffff;" onclick="toggleAuthMode()" id="toggleAuthAction">Create Account</button>
+<div id="adminDashboard" style="display:none; max-width:1200px; margin:0 auto;">
+  <div class="top-bar">
+    <h1>🍕 Night Kitchen — Live Admin</h1>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="playOrderAlertSound()">🔔 Test Alarm</button>
+      <button class="pill-btn" onclick="loadAllOrders()">↻ Refresh</button>
+      <button class="pill-btn" onclick="openChangePass()">🔑 Password</button>
+      <button class="pill-btn" style="border-color:#ff5252; color:#ff5252;" onclick="logoutAdmin()">Logout</button>
     </div>
   </div>
-</div>
 
-<div class="modal-overlay" id="historyModal">
-  <div class="modal-box">
-    <div class="modal-header"><h3>Previous Orders</h3><button class="close-btn" onclick="closeModal('historyModal')">&times;</button></div>
-    <div id="historyListContainer">Loading...</div>
-    <button class="order-btn" style="background:#ff4444; color:#fff; margin-top:15px;" onclick="handleLogout()">Logout</button>
+  <div class="view-switcher">
+    <button class="v-btn active" id="tabViewOrders" onclick="switchAdminView('orders')">📦 Live Orders</button>
+    <button class="v-btn" id="tabViewMenu" onclick="switchAdminView('menu')">🍽️ Menu Stock</button>
+  </div>
+
+  <!-- Date-Wise Filter Bar -->
+  <div class="date-bar">
+    <div class="date-btns">
+      <button class="d-btn active" id="btnDateToday" onclick="setDateMode('today')">📅 Today</button>
+      <button class="d-btn" id="btnDateYesterday" onclick="setDateMode('yesterday')">⏪ Yesterday</button>
+      <input type="date" id="customDateInput" class="date-picker-input" onchange="setCustomDate(this.value)" title="Select any date">
+      <button class="d-btn" id="btnDateAll" onclick="setDateMode('all')">📚 All Days</button>
+    </div>
+    <div id="activeDateLabel" style="font-size:13px; color:#00ffff; font-weight:bold;">Showing: Today</div>
+  </div>
+
+  <!-- Dynamic Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label" id="statActiveLabel">Active Orders (Today)</div>
+      <div class="stat-val" id="statActive" style="color:#ffc107;">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label" id="statCountLabel">Total Orders (Today)</div>
+      <div class="stat-val" id="statTodayCount">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label" id="statRevLabel">Revenue (Today)</div>
+      <div class="stat-val" id="statTodayRevenue">₹0</div>
+    </div>
+  </div>
+
+  <!-- Store Status Control -->
+  <div class="store-control-bar">
+    <div><strong style="color:#00ffff; font-size:14px;">🏪 Kitchen Status:</strong> <span id="currentStoreModeLabel" style="font-size:13px; color:#ccc; margin-left:6px;">Loading...</span></div>
+    <div class="mode-btns">
+      <button class="mode-btn" id="modeAuto" onclick="setStoreMode('auto', '')">⏰ Auto (2PM–9PM)</button>
+      <button class="mode-btn" id="modeOpen" onclick="setStoreMode('force_open', '')">🟢 Force Open</button>
+      <button class="mode-btn" id="modeClosed" onclick="setStoreMode('force_closed', 'Kitchen Closed Today')">🔴 Force Closed</button>
+    </div>
+  </div>
+
+  <!-- Status Filter Tabs -->
+  <div class="filter-tabs">
+    <button class="f-tab active" onclick="setOrderFilter('active', this)">🔥 Active</button>
+    <button class="f-tab" onclick="setOrderFilter('Pending', this)">⏳ Pending</button>
+    <button class="f-tab" onclick="setOrderFilter('Preparing', this)">🍳 Preparing</button>
+    <button class="f-tab" onclick="setOrderFilter('Out for Delivery', this)">🛵 Out for Delivery</button>
+    <button class="f-tab" onclick="setOrderFilter('Delivered', this)">✅ Delivered</button>
+    <button class="f-tab" onclick="setOrderFilter('all', this)">📋 All Status</button>
+  </div>
+
+  <!-- Orders Display Area -->
+  <div id="ordersWrapper">Loading orders...</div>
+
+  <!-- Menu Stock Manager -->
+  <div id="menuStockWrapper" style="display:none;">
+    <div class="menu-toolbar">
+      <input type="text" id="menuSearchInput" class="menu-search" placeholder="Search food item or category..." oninput="renderMenuItems()">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="pill-btn" onclick="openAddMenuItemModal()">+ Add Item</button>
+        <button class="pill-btn" onclick="loadMenuItems()">↻ Sync Menu</button>
+      </div>
+    </div>
+    <div id="menuItemsGrid" class="menu-grid">Loading menu items...</div>
   </div>
 </div>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBWW71dNw8EYwDvNn9J3PDUsXkwvoz-3_g",
-  authDomain: "nightkitchenorders-bd0eb.firebaseapp.com",
-  projectId: "nightkitchenorders-bd0eb",
-  storageBucket: "nightkitchenorders-bd0eb.firebasestorage.app",
-  messagingSenderId: "536153646146",
-  appId: "1:536153646146:web:37a26ad9106cd34271f9db",
-  measurementId: "G-V0QV5LB4B7"
-};
-if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-
 const SUPABASE_URL = "https://vumdefdhnmvivncaebgd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_3Nh8y6OCGmm-PjGNxc4y1w_TcH8i93A";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let cart = [];
-let isSignUpMode = false;
-let currentUser = JSON.parse(localStorage.getItem("nk_user")) || null;
-let isStoreOpen = true;
-let closedReason = "Kitchen Closed • Opens at 2:00 PM";
-let menuStockMap = new Map();
+let allOrders = [];
+let allMenuItems = [];
+let currentStatusFilter = "active";
+let currentDateMode = "today";
+let selectedCustomDate = "";
+let knownHighestOrderId = null;
+let pollTimer = null;
+let realtimeSubscribed = false;
 
-function openMobileNav() { document.getElementById('mobileNav').classList.add('active'); }
-function closeMobileNav() { document.getElementById('mobileNav').classList.remove('active'); }
-function scrollToSection(s) { document.querySelector(s)?.scrollIntoView({ behavior: 'smooth' }); }
-window.addEventListener('scroll', () => document.querySelector('.header-container')?.classList.toggle('shrink', window.scrollY > 50));
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    if (session) showDashboard();
+    setTimeout(openChangePass, 300);
+  }
+});
 
-function filterCategory(cat, btn) {
-  document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.food-card').forEach(c => c.style.display = (cat === 'all' || c.dataset.category === cat) ? "" : "none");
-}
-function filterMenu() {
-  const q = document.getElementById('menu-search').value.trim().toUpperCase();
-  document.querySelectorAll('.food-card').forEach(c => c.style.display = (c.querySelector('h3')?.textContent || "").toUpperCase().includes(q) ? "" : "none");
-}
-function updatePizza(select) {
-  const price = select.value, size = select.options[select.selectedIndex].dataset.size, name = select.dataset.name, card = select.closest(".food-card");
-  card.querySelector(".price").innerText = "₹" + price;
-  card.querySelector(".cart-btn").setAttribute("onclick", `addToCart('${name} (${size})', ${price})`);
-  const waBtn = card.querySelector(".wa-btn");
-  const href = `https://wa.me/917061632122?text=${encodeURIComponent(`I want to order ${name} (${size})\nPrice-${price}`)}`;
-  waBtn.dataset.origHref = href;
-  if (isStoreOpen && !card.classList.contains("stock-disabled")) waBtn.href = href;
+(async function checkRealSession() {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session) showDashboard();
+})();
+
+async function unlockAdmin() {
+  const email = document.getElementById("adminEmailInput").value.trim();
+  const password = document.getElementById("adminPassInput").value;
+  const errEl = document.getElementById("loginError");
+  const btn = document.getElementById("unlockBtn");
+
+  errEl.style.color = "#ff5252";
+  errEl.textContent = "";
+  if (!email || !password) {
+    errEl.textContent = "Email aur Password dono dalein!";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Signing in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+  btn.disabled = false;
+  btn.textContent = "Sign In";
+
+  if (error || !data.session) {
+    errEl.textContent = "❌ Galat email ya password!";
+    return;
+  }
+
+  showDashboard();
 }
 
-function showToast(msg) {
-  const t = document.createElement("div");
-  t.className = "cart-toast"; t.innerText = msg; document.body.appendChild(t);
-  setTimeout(() => t.classList.add("show"), 30);
-  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 1600);
-}
-
-function slugifyMenuName(name) {
-  return String(name || "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-function getStockBlockReason(name) {
-  const row = menuStockMap.get(slugifyMenuName(name));
-  if (!row) return null;
-  if (row.availability === "out_of_stock") return `${name} abhi Out of Stock hai.`;
-  if (row.availability === "coming_soon") return row.stock_note || `${name} Coming Soon hai.`;
-  return null;
-}
-
-function addToCart(name, price) {
-  if (!isStoreOpen) return alert(closedReason);
-  const block = getStockBlockReason(name);
-  if (block) return alert(block);
-  const existing = cart.find(i => i.name === name);
-  if (existing) existing.qty++;
-  else cart.push({ name, price: Number(price), qty: 1 });
-  showToast(`Added: ${name}`); updateCartUI();
-}
-function addToCartWithOption(name, selectId) {
-  const sel = document.getElementById(selectId);
-  addToCart(`${name} (${sel.options[sel.selectedIndex].text.split('-')[0].trim()})`, parseInt(sel.value, 10));
-}
-function changeQty(i, d) { cart[i].qty += d; if (cart[i].qty <= 0) cart.splice(i, 1); updateCartUI(); }
-function openCartModal() { document.getElementById("cartModal").classList.add("open"); }
-function closeCartModal() { document.getElementById("cartModal").classList.remove("open"); }
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-function updateCartUI() {
-  const list = document.getElementById("cartItemsList"); list.innerHTML = "";
-  let total = 0, count = 0;
-  cart.forEach((item, idx) => {
-    total += item.price * item.qty; count += item.qty;
-    const li = document.createElement("li"); li.className = "cart-item-row";
-    li.innerHTML = `<span class="cart-item-name">${item.name}</span><span class="cart-item-price">₹${item.price * item.qty}</span><div class="cart-stepper"><button class="cart-qty-btn minus" onclick="changeQty(${idx},-1)">−</button><span>${item.qty}</span><button class="cart-qty-btn plus" onclick="changeQty(${idx},1)">+</button></div>`;
-    list.appendChild(li);
+async function forgotPassword() {
+  const email = document.getElementById("adminEmailInput").value.trim();
+  const errEl = document.getElementById("loginError");
+  if (!email) {
+    errEl.style.color = "#ff5252";
+    errEl.textContent = "Pehle upar apna Email dalein!";
+    return;
+  }
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
   });
-  document.getElementById("modalTotal").textContent = total;
-  document.getElementById("barItemTotal").textContent = "₹" + total;
-  document.getElementById("barItemCount").textContent = `${count} ${count === 1 ? 'ITEM' : 'ITEMS'}`;
-  const bar = document.getElementById("floatingCart");
-  if (cart.length > 0) bar.classList.add("active"); else { bar.classList.remove("active"); closeCartModal(); }
-}
-
-function renderUserHeader() {
-  const btn = document.getElementById("authBtn");
-  if (btn) btn.textContent = currentUser ? `👤 ${currentUser.name.split(" ")[0]}` : "Login";
-}
-renderUserHeader();
-function handleAuthHeaderClick() { if (currentUser) { fetchOrderHistory(); openModal('historyModal'); } else openModal('authModal'); }
-function toggleAuthMode() {
-  isSignUpMode = !isSignUpMode;
-  document.getElementById("authName").style.display = isSignUpMode ? "block" : "none";
-  document.getElementById("authTitle").textContent = isSignUpMode ? "Create Account" : "Login";
-  document.getElementById("authSubmitBtn").textContent = isSignUpMode ? "Sign Up" : "Sign In";
-  document.getElementById("toggleAuthAction").textContent = isSignUpMode ? "Login" : "Create Account";
-}
-async function signInWithGoogle() {
-  const res = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
-  currentUser = { name: res.user.displayName || "Customer", phone: res.user.phoneNumber || res.user.email, email: res.user.email || "" };
-  await supabaseClient.from('customers').upsert([{ phone: currentUser.phone, name: currentUser.name }], { onConflict: 'phone' });
-  localStorage.setItem("nk_user", JSON.stringify(currentUser)); renderUserHeader(); closeModal('authModal');
-}
-async function processAuthSubmit() {
-  const phone = document.getElementById("authPhone").value.trim(), pass = document.getElementById("authPass").value.trim(), name = document.getElementById("authName").value.trim();
-  if (!phone || phone.length !== 10 || !pass) return alert("10-digit mobile aur password dalein.");
-  if (isSignUpMode) {
-    if (!name) return alert("Naam dalein.");
-    const { error } = await supabaseClient.from('customers').insert([{ phone, name, password: pass }]);
-    if (error) return alert(error.message);
-    currentUser = { phone, name, email: "" };
+  if (error) {
+    errEl.style.color = "#ff5252";
+    errEl.textContent = "❌ " + error.message;
   } else {
-    const { data, error } = await supabaseClient.from('customers').select('phone, name').eq('phone', phone).eq('password', pass).single();
-    if (error || !data) return alert("Galat phone ya password!");
-    currentUser = { phone: data.phone, name: data.name, email: "" };
+    errEl.style.color = "#00ff80";
+    errEl.textContent = "✅ Reset link aapke email par bhej diya gaya hai!";
   }
-  localStorage.setItem("nk_user", JSON.stringify(currentUser)); renderUserHeader(); closeModal('authModal');
-}
-function handleLogout() { localStorage.removeItem("nk_user"); currentUser = null; renderUserHeader(); closeModal('historyModal'); }
-async function fetchOrderHistory() {
-  const container = document.getElementById("historyListContainer");
-  const { data } = await supabaseClient.from('orders').select('*').eq('customer_phone', currentUser.phone).order('order_date', { ascending: false });
-  container.innerHTML = (!data || !data.length) ? "<p>Koi order nahi mila.</p>" : data.map(o => `<div class="history-item"><div>#${o.id} • ₹${o.total_amount}</div><div style="white-space:pre-line;">${o.items}</div></div>`).join("");
 }
 
-async function checkoutWhatsApp() {
-  if (!isStoreOpen) return alert(closedReason);
-  if (!cart.length) return alert("Cart khali hai!");
-  if (!currentUser) { closeCartModal(); openModal('authModal'); return alert("Pehle Login karein!"); }
-  const address = document.getElementById("custAddress").value.trim();
-  if (!address) return alert("Delivery address zaroori hai.");
+async function openChangePass() {
+  const newPassword = prompt("Naya Password dalein (kam se kam 6 characters):");
+  if (!newPassword) return;
+  if (newPassword.length < 6) return alert("❌ Password kam se kam 6 characters ka hona chahiye!");
+  const confirmPass = prompt("Naya Password dobara confirm karein:");
+  if (newPassword !== confirmPass) return alert("❌ Dono password match nahi kar rahe!");
+  const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
+  if (error) alert("❌ Error: " + error.message);
+  else alert("✅ Password successfully change ho gaya!");
+}
 
-  await syncMenuStockFromSupabase();
-  for (const item of cart) {
-    const blocked = getStockBlockReason(item.name);
-    if (blocked) return alert(blocked + " Cart se remove karein.");
+async function logoutAdmin() {
+  if (pollTimer) clearInterval(pollTimer);
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
+
+function showDashboard() {
+  document.getElementById("loginGate").style.display = "none";
+  document.getElementById("adminDashboard").style.display = "block";
+  document.getElementById("customDateInput").value = getISTDateKey(new Date());
+  updateDateButtonsUI();
+  loadAllOrders();
+  loadStoreMode();
+  loadMenuItems();
+  if (!realtimeSubscribed) {
+    subscribeRealtimeOrders();
+    realtimeSubscribed = true;
   }
-
-  const orderItems = cart.map(i => `• ${i.name} x${i.qty} - ₹${i.price * i.qty}`).join("\n");
-  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  await supabaseClient.from('orders').insert([{ customer_phone: currentUser.phone || currentUser.email, customer_name: currentUser.name, address, items: orderItems, total_amount: total }]);
-  const msg = `🛒 *NEW ORDER - NIGHT KITCHEN*\n\n${orderItems}\n\n💰 *Total: ₹${total}*\n👤 ${currentUser.name} (${currentUser.phone})\n🏠 ${address}`;
-  window.open(`https://wa.me/917061632122?text=${encodeURIComponent(msg)}`, "_blank");
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(loadAllOrders, 12000);
 }
 
-function getISTHour() {
-  const ist = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
-  return ist.getHours() + ist.getMinutes() / 60;
+function switchAdminView(view) {
+  document.getElementById("tabViewOrders").classList.toggle("active", view === "orders");
+  document.getElementById("tabViewMenu").classList.toggle("active", view === "menu");
+
+  const isMenu = view === "menu";
+  document.querySelector(".date-bar").style.display = isMenu ? "none" : "flex";
+  document.querySelector(".stats-grid").style.display = isMenu ? "none" : "grid";
+  document.querySelector(".store-control-bar").style.display = isMenu ? "none" : "flex";
+  document.querySelector(".filter-tabs").style.display = isMenu ? "none" : "flex";
+  document.getElementById("ordersWrapper").style.display = isMenu ? "none" : "block";
+  document.getElementById("menuStockWrapper").style.display = isMenu ? "block" : "none";
+
+  if (isMenu) loadMenuItems();
 }
-async function checkStoreStatus() {
-  const h = getISTHour();
-  let mode = "auto", msg = "";
+
+function getISTDateKey(dateObj) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date(dateObj));
+}
+
+function getYesterdayISTKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return getISTDateKey(d);
+}
+
+function formatReadableDate(dateKey) {
+  const todayKey = getISTDateKey(new Date());
+  const yestKey = getYesterdayISTKey();
+  const [y, m, day] = dateKey.split("-");
+  const formatted = new Date(`${y}-${m}-${day}T12:00:00+05:30`).toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'short', year: 'numeric', weekday: 'short'
+  });
+  if (dateKey === todayKey) return `Today • ${formatted}`;
+  if (dateKey === yestKey) return `Yesterday • ${formatted}`;
+  return formatted;
+}
+
+function setDateMode(mode) {
+  currentDateMode = mode;
+  if (mode === "today") document.getElementById("customDateInput").value = getISTDateKey(new Date());
+  else if (mode === "yesterday") document.getElementById("customDateInput").value = getYesterdayISTKey();
+  updateDateButtonsUI();
+  loadAllOrders();
+}
+
+function setCustomDate(val) {
+  if (!val) return;
+  currentDateMode = "custom";
+  selectedCustomDate = val;
+  updateDateButtonsUI();
+  loadAllOrders();
+}
+
+function updateDateButtonsUI() {
+  document.getElementById("btnDateToday").classList.toggle("active", currentDateMode === "today");
+  document.getElementById("btnDateYesterday").classList.toggle("active", currentDateMode === "yesterday");
+  document.getElementById("btnDateAll").classList.toggle("active", currentDateMode === "all");
+
+  let label = "Today";
+  if (currentDateMode === "today") label = formatReadableDate(getISTDateKey(new Date()));
+  else if (currentDateMode === "yesterday") label = formatReadableDate(getYesterdayISTKey());
+  else if (currentDateMode === "custom") label = formatReadableDate(selectedCustomDate);
+  else label = "All Days (Date-wise)";
+
+  document.getElementById("activeDateLabel").textContent = "Showing: " + label;
+  const shortTag = currentDateMode === "today" ? "Today"
+    : currentDateMode === "yesterday" ? "Yesterday"
+    : currentDateMode === "custom" ? selectedCustomDate
+    : "All Days";
+
+  document.getElementById("statActiveLabel").textContent = `Active Orders (${shortTag})`;
+  document.getElementById("statCountLabel").textContent = `Total Orders (${shortTag})`;
+  document.getElementById("statRevLabel").textContent = `Revenue (${shortTag})`;
+}
+
+function playOrderAlertSound() {
   try {
-    const { data } = await supabaseClient.from('store_settings').select('status_mode, custom_message').eq('id', 1).single();
-    if (data) { mode = data.status_mode; msg = data.custom_message; }
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    const notes = [
+      { freq: 349.23, time: 0.00, dur: 0.7 },
+      { freq: 440.00, time: 0.10, dur: 0.7 },
+      { freq: 523.25, time: 0.20, dur: 0.7 },
+      { freq: 659.25, time: 0.30, dur: 0.9 },
+      { freq: 783.99, time: 0.48, dur: 1.0 }
+    ];
+    notes.forEach(n => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(n.freq, now + n.time);
+      gain.gain.setValueAtTime(0.001, now + n.time);
+      gain.gain.linearRampToValueAtTime(0.22, now + n.time + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.time + n.dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now + n.time); osc.stop(now + n.time + n.dur + 0.05);
+    });
   } catch (e) {}
-  if (mode === "force_open") isStoreOpen = true;
-  else if (mode === "force_closed") { isStoreOpen = false; closedReason = msg || "Kitchen Closed Today"; }
-  else { isStoreOpen = (h >= 14 && h < 21); closedReason = "Kitchen Closed • Opens at 2:00 PM"; }
-  updateStoreUI();
 }
-function updateStoreUI() {
-  const badge = document.getElementById("kitchenStatusBadge"), txt = document.getElementById("kitchenStatusText");
-  badge.classList.toggle("closed", !isStoreOpen);
-  txt.textContent = isStoreOpen ? "Kitchen Open • Delivering in Sikandra" : closedReason;
-  document.querySelectorAll(".food-card").forEach(card => {
-    const blocked = card.classList.contains("stock-disabled");
-    const cartBtn = card.querySelector(".cart-btn"), waBtn = card.querySelector(".wa-btn");
-    if (!isStoreOpen) {
-      cartBtn?.classList.add("btn-disabled"); if (cartBtn) cartBtn.textContent = "Closed";
-      waBtn?.classList.add("btn-disabled"); if (waBtn && !waBtn.dataset.origHref) waBtn.dataset.origHref = waBtn.getAttribute("href") || ""; waBtn?.removeAttribute("href");
-    } else if (!blocked) {
-      cartBtn?.classList.remove("btn-disabled"); if (cartBtn) cartBtn.textContent = "Add to Cart";
-      waBtn?.classList.remove("btn-disabled"); if (waBtn && waBtn.dataset.origHref) waBtn.setAttribute("href", waBtn.dataset.origHref);
-    }
+
+function subscribeRealtimeOrders() {
+  supabaseClient.channel('public:orders')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, () => { playOrderAlertSound(); loadAllOrders(); })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, () => loadAllOrders())
+    .subscribe();
+}
+
+async function loadAllOrders() {
+  let query = supabaseClient.from('orders').select('*').order('id', { ascending: false });
+  if (currentDateMode === "custom" && selectedCustomDate) {
+    const startIST = new Date(`${selectedCustomDate}T00:00:00+05:30`).toISOString();
+    const endIST = new Date(`${selectedCustomDate}T23:59:59+05:30`).toISOString();
+    query = query.gte('order_date', startIST).lte('order_date', endIST);
+  } else {
+    query = query.limit(500);
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    document.getElementById("ordersWrapper").innerHTML = `<p style="color:#ff5252; text-align:center;">Access denied or error: ${error.message}</p>`;
+    return;
+  }
+  if (!data) return;
+
+  if (currentDateMode !== "custom" && data.length > 0) {
+    if (knownHighestOrderId !== null && data[0].id > knownHighestOrderId) playOrderAlertSound();
+    knownHighestOrderId = data[0].id;
+  }
+
+  allOrders = data;
+  updateStats();
+  renderOrders();
+}
+
+function getDateFilteredOrders() {
+  if (currentDateMode === "all") return allOrders;
+  const targetKey = currentDateMode === "today" ? getISTDateKey(new Date())
+    : currentDateMode === "yesterday" ? getYesterdayISTKey()
+    : selectedCustomDate;
+  return allOrders.filter(o => o.order_date && getISTDateKey(o.order_date) === targetKey);
+}
+
+function updateStats() {
+  const dayOrders = getDateFilteredOrders();
+  const active = dayOrders.filter(o => ["Pending", "Preparing", "Out for Delivery"].includes(o.status || "Pending")).length;
+  const validOrders = dayOrders.filter(o => o.status !== "Cancelled");
+  const revenue = validOrders.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+  document.getElementById("statActive").textContent = active;
+  document.getElementById("statTodayCount").textContent = validOrders.length;
+  document.getElementById("statTodayRevenue").textContent = "₹" + revenue;
+}
+
+function setOrderFilter(filter, btn) {
+  currentStatusFilter = filter;
+  document.querySelectorAll(".f-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderOrders();
+}
+
+function buildOrderCardHTML(o) {
+  const st = o.status || "Pending";
+  const isUpi = (o.payment_method || "COD") === "UPI";
+  const time = new Date(o.order_date).toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit'
   });
+
+  let btns = `<div style="font-size:12px;color:#888;font-weight:bold;">Status: ${st}</div>`;
+  if (st === "Pending") {
+    btns = `<button class="act-btn btn-accept" onclick="changeOrderStatus(${o.id}, 'Preparing')">✅ Accept & Prepare</button>
+            <button class="act-btn btn-cancel" onclick="changeOrderStatus(${o.id}, 'Cancelled')">Cancel</button>`;
+  } else if (st === "Preparing") {
+    btns = `<button class="act-btn btn-dispatch" onclick="changeOrderStatus(${o.id}, 'Out for Delivery')">🛵 Out for Delivery</button>
+            <button class="act-btn btn-cancel" onclick="changeOrderStatus(${o.id}, 'Cancelled')">Cancel</button>`;
+  } else if (st === "Out for Delivery") {
+    btns = `<button class="act-btn btn-deliver" onclick="changeOrderStatus(${o.id}, 'Delivered')">🎉 Mark Delivered</button>`;
+  }
+
+  return `
+    <div class="order-card ${st === 'Pending' ? 'new-pending' : ''}">
+      <div>
+        <div class="order-top">
+          <span class="order-id">Order #${o.id} • ₹${o.total_amount}</span>
+          <span class="pay-badge ${isUpi ? 'pay-UPI' : 'pay-COD'}">${isUpi ? '📱 UPI (Verify ₹' + o.total_amount + ')' : '💵 Cash on Delivery'}</span>
+        </div>
+        <div style="font-size:11px;color:#888;">🕒 ${time} • Status: <b style="color:#fff;">${st}</b></div>
+        <div class="cust-box">
+          <div>👤 <b>${escapeHtml(o.customer_name || 'Customer')}</b> <a href="tel:${escapeHtml(o.customer_phone || '')}" class="call-link">📞 ${escapeHtml(o.customer_phone || '')}</a></div>
+          <div style="margin-top:4px;color:#ccc;">📍 ${escapeHtml(o.address || 'No address')}</div>
+        </div>
+        <div class="items-box">${escapeHtml(o.items || '')}</div>
+      </div>
+      <div class="action-row">${btns}</div>
+    </div>`;
 }
 
-async function syncMenuStockFromSupabase() {
-  const { data, error } = await supabaseClient.from("menu_items").select("id, name, availability, stock_note");
-  if (error || !data) return;
-  menuStockMap = new Map();
-  data.forEach(r => { if (r.id) menuStockMap.set(r.id, r); if (r.name) menuStockMap.set(slugifyMenuName(r.name), r); });
-
-  document.querySelectorAll(".food-card").forEach(card => {
-    const title = card.querySelector("h3")?.textContent?.trim() || "";
-    const row = menuStockMap.get(card.dataset.menuId || slugifyMenuName(title));
-    const wrap = card.querySelector(".card-image-wrap");
-    let badge = wrap?.querySelector(".stock-badge-overlay");
-    if (!badge && wrap) { badge = document.createElement("span"); badge.className = "stock-badge-overlay"; wrap.appendChild(badge); }
-    const noteEl = card.querySelector(".stock-note-line");
-    const cartBtn = card.querySelector(".cart-btn"), waBtn = card.querySelector(".wa-btn");
-
-    card.classList.remove("stock-disabled");
-    if (badge) { badge.className = "stock-badge-overlay"; badge.textContent = ""; }
-    if (noteEl) { noteEl.style.display = "none"; noteEl.textContent = ""; }
-
-    if (row && (row.availability === "out_of_stock" || row.availability === "coming_soon")) {
-      const isOos = row.availability === "out_of_stock";
-      card.classList.add("stock-disabled");
-      if (badge) { badge.textContent = isOos ? "Out of Stock" : "Coming Soon"; badge.classList.add(isOos ? "oos" : "soon"); }
-      if (noteEl && row.stock_note) { noteEl.textContent = row.stock_note; noteEl.style.display = "block"; }
-      if (cartBtn) cartBtn.textContent = isOos ? "Out of Stock" : "Coming Soon";
-      if (waBtn && !waBtn.dataset.origHref) waBtn.dataset.origHref = waBtn.getAttribute("href") || "";
-      waBtn?.removeAttribute("href");
-    } else if (isStoreOpen) {
-      if (cartBtn) cartBtn.textContent = "Add to Cart";
-      if (waBtn && waBtn.dataset.origHref) waBtn.setAttribute("href", waBtn.dataset.origHref);
-    }
-  });
+function renderOrders() {
+  const wrapper = document.getElementById("ordersWrapper");
+  let list = getDateFilteredOrders();
+  if (currentStatusFilter === "active") {
+    list = list.filter(o => ["Pending", "Preparing", "Out for Delivery"].includes(o.status || "Pending"));
+  } else if (currentStatusFilter !== "all") {
+    list = list.filter(o => (o.status || "Pending") === currentStatusFilter);
+  }
+  if (!list.length) {
+    wrapper.innerHTML = `<p style="color:#888; text-align:center; padding:35px;">Is date aur filter mein koi order nahi hai.</p>`;
+    return;
+  }
+  if (currentDateMode === "all") {
+    const groups = {};
+    list.forEach(o => {
+      const key = getISTDateKey(o.order_date);
+      if (!groups[key]) groups[key] = [];
+      groups[key].push(o);
+    });
+    const sortedKeys = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+    wrapper.innerHTML = sortedKeys.map(dateKey => {
+      const items = groups[dateKey];
+      const valid = items.filter(o => o.status !== "Cancelled");
+      const dayRev = valid.reduce((s, o) => s + Number(o.total_amount || 0), 0);
+      return `
+        <div class="day-group">
+          <div class="day-group-header">
+            <span class="day-group-title">📅 ${formatReadableDate(dateKey)}</span>
+            <span class="day-group-meta">${items.length} Orders • ₹${dayRev}</span>
+          </div>
+          <div class="orders-grid">${items.map(buildOrderCardHTML).join("")}</div>
+        </div>`;
+    }).join("");
+  } else {
+    wrapper.innerHTML = `<div class="orders-grid">${list.map(buildOrderCardHTML).join("")}</div>`;
+  }
 }
 
-checkStoreStatus();
-syncMenuStockFromSupabase();
-setInterval(() => { checkStoreStatus(); syncMenuStockFromSupabase(); }, 30000);
+async function changeOrderStatus(id, st) {
+  if (st === "Cancelled" && !confirm(`Order #${id} cancel karna hai?`)) return;
+  const { data, error } = await supabaseClient.rpc('admin_update_order_status', { order_id: id, new_status: st });
+  if (error || data !== true) return alert("Status update failed: Admin login required.");
+  loadAllOrders();
+}
+
+async function loadStoreMode() {
+  const { data } = await supabaseClient.from('store_settings').select('status_mode, custom_message').eq('id', 1).single();
+  const mode = data ? data.status_mode : "auto";
+  document.getElementById("currentStoreModeLabel").textContent = mode.toUpperCase();
+  document.getElementById("modeAuto").classList.toggle("active", mode === "auto");
+  document.getElementById("modeOpen").classList.toggle("active", mode === "force_open");
+  document.getElementById("modeClosed").classList.toggle("active", mode === "force_closed");
+}
+
+async function setStoreMode(mode, msg) {
+  const { data, error } = await supabaseClient.rpc('admin_update_store_status', { new_mode: mode, new_msg: msg });
+  if (error || data !== true) return alert("Update failed: Admin login required.");
+  loadStoreMode();
+}
+
+/* Menu Stock Functions */
+async function loadMenuItems() {
+  const grid = document.getElementById("menuItemsGrid");
+  const { data, error } = await supabaseClient
+    .from("menu_items")
+    .select("*")
+    .order("category", { ascending: true })
+    .order("name", { ascending: true });
+
+  if (error) {
+    grid.innerHTML = `<p style="color:#ff5252;">Menu load error: ${escapeHtml(error.message)}</p>`;
+    return;
+  }
+  allMenuItems = data || [];
+  renderMenuItems();
+}
+
+function renderMenuItems() {
+  const grid = document.getElementById("menuItemsGrid");
+  const q = (document.getElementById("menuSearchInput")?.value || "").trim().toLowerCase();
+  const filtered = allMenuItems.filter(item =>
+    !q ||
+    (item.name || "").toLowerCase().includes(q) ||
+    (item.category || "").toLowerCase().includes(q)
+  );
+
+  if (!filtered.length) {
+    grid.innerHTML = `<p style="color:#888;">Koi food item nahi mila. "+ Add Item" se add karein.</p>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => {
+    const status = item.availability || "available";
+    const badgeText = status === "out_of_stock" ? "🔴 Out of Stock"
+      : status === "coming_soon" ? "🟡 Coming Soon" : "🟢 Available";
+
+    return `
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div>
+            <div class="menu-name">${escapeHtml(item.name)}</div>
+            <div class="menu-meta">${escapeHtml(item.category || "General")} • ₹${Number(item.price || 0)}</div>
+          </div>
+          <span class="stock-badge st-${status}">${badgeText}</span>
+        </div>
+        <input type="text" class="stock-note-input" id="note-${item.id}" value="${escapeHtml(item.stock_note || "")}" placeholder="Optional note (e.g. Kal 2 PM se milega)">
+        <div class="stock-btns">
+          <button class="s-btn ${status === 'available' ? 'active-avail' : ''}" onclick="updateMenuAvailability('${item.id}', 'available')">In Stock</button>
+          <button class="s-btn ${status === 'out_of_stock' ? 'active-oos' : ''}" onclick="updateMenuAvailability('${item.id}', 'out_of_stock')">Out of Stock</button>
+          <button class="s-btn ${status === 'coming_soon' ? 'active-soon' : ''}" onclick="updateMenuAvailability('${item.id}', 'coming_soon')">Coming Soon</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+async function updateMenuAvailability(id, availability) {
+  const noteInput = document.getElementById(`note-${id}`);
+  const stock_note = noteInput ? noteInput.value.trim() : "";
+  const { error } = await supabaseClient
+    .from("menu_items")
+    .update({ availability, stock_note, updated_at: new Date().toISOString() })
+    .eq("id", id);
+  if (error) return alert("❌ Stock update failed: " + error.message);
+  await loadMenuItems();
+}
+
+async function openAddMenuItemModal() {
+  const name = prompt("Food item ka naam:");
+  if (!name || !name.trim()) return;
+  const category = prompt("Category (e.g. Pizza, Burger, Combo):", "Pizza") || "General";
+  const price = Number(prompt("Price (₹):", "99") || 0);
+  const id = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
+  const { error } = await supabaseClient
+    .from("menu_items")
+    .insert({ id, name: name.trim(), category: category.trim(), price, availability: "available" });
+  if (error) alert("❌ Add failed: " + error.message);
+  else loadMenuItems();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 </script>
 </body>
 </html>
