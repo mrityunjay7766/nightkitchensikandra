@@ -155,6 +155,36 @@ body {
   opacity: 0.7;
 }
 
+/* ===== MENU STOCK (OUT OF STOCK / COMING SOON) ===== */
+.stock-badge-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  display: none;
+}
+.stock-badge-overlay.oos { display: inline-block; background: #d50000; color: #fff; border: 1px solid #ff5252; }
+.stock-badge-overlay.soon { display: inline-block; background: #ffc107; color: #000; border: 1px solid #ffe082; }
+.food-card.stock-disabled { opacity: 0.62; }
+.food-card.stock-disabled .cart-btn,
+.food-card.stock-disabled .wa-btn {
+  background: #333 !important;
+  color: #aaa !important;
+  border: 1px solid #555 !important;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+.stock-note-line {
+  font-size: 11.5px;
+  color: #ffc107;
+  margin: 0 0 8px;
+  display: none;
+}
+
 @keyframes pulseDot {
   0% { transform: scale(0.9); opacity: 0.6; }
   50% { transform: scale(1.2); opacity: 1; }
@@ -421,6 +451,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <a href="privacy-policy.html"><span class="nav-icon">🔒</span> Privacy Policy</a>
   <a href="terms.html"><span class="nav-icon">📋</span> Terms</a>
   <a href="delivery-policy.html"><span class="nav-icon">🚚</span> Delivery Policy</a>
+<a href="admin.html"><span class="nav-icon">⚙️</span> Admin Panel</a>
 </div>
 
 <!-- Header with Login Button -->
@@ -463,7 +494,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Menu Grid -->
 <section class="menu">
-
  <!-- 1. Margherita Pizza (₹119) -->
   <div class="food-card" data-category="pizza">
     <div class="card-image-wrap">
@@ -472,6 +502,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Margherita Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Margherita Pizza" onchange="updatePizza(this)">
         <option value="119" data-size="Regular - 1 Person">Regular - ₹119 (1 Person)</option>
@@ -494,6 +525,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Corn Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Corn Pizza" onchange="updatePizza(this)">
         <option value="139" data-size="Regular - 1 Person">Regular - ₹139 (1 Person)</option>
@@ -516,6 +548,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Onion &amp; Capsicum Pizza</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Onion &amp; Capsicum</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Onion & Capsicum Pizza" onchange="updatePizza(this)">
@@ -538,6 +571,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Special Paneer Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Special Paneer Pizza" onchange="updatePizza(this)">
         <option value="149" data-size="Regular - 1 Person">Regular - ₹149 (1 Person)</option>
@@ -560,6 +594,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Makhani Corn &amp; Cheese</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Makhani Sauce • Sweet Corn</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Makhani Corn & Cheese" onchange="updatePizza(this)">
@@ -582,6 +617,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Double Cheese Margherita</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Double Cheese &amp; Liquid Cheese</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Double Cheese Margherita" onchange="updatePizza(this)">
@@ -604,6 +640,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paneer &amp; Onion Classic</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Paneer &amp; Onion</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Paneer & Onion Classic" onchange="updatePizza(this)">
@@ -626,6 +663,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Peppy Paneer Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Peppy Paneer Pizza" onchange="updatePizza(this)">
         <option value="169" data-size="Regular - 1 Person">Regular - ₹169 (1 Person)</option>
@@ -648,6 +686,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Veggie Paradise Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Veggie Paradise Pizza" onchange="updatePizza(this)">
         <option value="170" data-size="Regular - 1 Person">Regular - ₹170 (1 Person)</option>
@@ -670,6 +709,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paneer Corn Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Paneer Corn Pizza" onchange="updatePizza(this)">
         <option value="170" data-size="Regular - 1 Person">Regular - ₹170 (1 Person)</option>
@@ -692,6 +732,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Mexican Green Wave Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Mexican Green Wave Pizza" onchange="updatePizza(this)">
         <option value="179" data-size="Regular - 1 Person">Regular - ₹179 (1 Person)</option>
@@ -714,6 +755,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Spicy Triple Tango</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Sweet Corn, Jalapeño &amp; Red Paprika</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Spicy Triple Tango" onchange="updatePizza(this)">
@@ -736,6 +778,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Olive &amp; Jalapeño Zinger</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Black Olives, Jalapeño &amp; Onion</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Olive & Jalapeno Zinger" onchange="updatePizza(this)">
@@ -758,6 +801,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Mushroom Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Mushroom Pizza" onchange="updatePizza(this)">
         <option value="180" data-size="Regular - 1 Person">Regular - ₹180 (1 Person)</option>
@@ -780,6 +824,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Farmhouse Special</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Mushroom, Onion &amp; Capsicum</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Farmhouse Special" onchange="updatePizza(this)">
@@ -802,6 +847,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Creamy White Sauce Pizza</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">White Sauce • Corn, Olives &amp; Capsicum</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Creamy White Sauce Pizza" onchange="updatePizza(this)">
@@ -824,6 +870,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Makhani Mushroom Delight</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Makhani Sauce • Mushroom, Onion &amp; Capsicum</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Makhani Mushroom Delight" onchange="updatePizza(this)">
@@ -846,6 +893,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paneer Makhni Pizza</h3>
+      <p class="stock-note-line"></p>
       <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)">
         <option value="200" data-size="Regular - 1 Person">Regular - ₹200 (1 Person)</option>
@@ -868,6 +916,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Fiery Paneer &amp; Jalapeño</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Spicy Paneer, Jalapeño, Paprika &amp; Onion</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Fiery Paneer & Jalapeno" onchange="updatePizza(this)">
@@ -890,6 +939,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Shahi Paneer &amp; Mushroom Makhani</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Makhani Sauce • Paneer, Mushroom, Corn &amp; Paprika</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Shahi Paneer & Mushroom Makhani" onchange="updatePizza(this)">
@@ -912,6 +962,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Night Kitchen Loaded Special</h3>
+      <p class="stock-note-line"></p>
       <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Paneer, Mushroom, Corn, Olives, Jalapeño &amp; Veggies</p>
       <label class="size-label">Select Size:</label>
       <select class="size-dropdown" data-name="Night Kitchen Loaded Special" onchange="updatePizza(this)">
@@ -925,7 +976,7 @@ document.addEventListener('DOMContentLoaded', function() {
       </div>
     </div>
   </div>
-
+  
   <!-- Red Bull -->
   <div class="food-card" data-category="drinks">
     <div class="card-image-wrap">
@@ -934,6 +985,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Red Bull Energy Drink</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹125 <span style="font-size: 13px; color: #aaa;">(250ml)</span></p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Red Bull 250ml', 125)">Add to Cart</button>
@@ -950,6 +1002,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Veg Burger</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹118 (2 pcs)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Veg Burger (2 pcs)', 118)">Add to Cart</button>
@@ -966,6 +1019,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Pre Made Cake</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹220</p>
       <select id="Cake-option" class="select-option">
         <option value="220">One Pound - ₹220</option>
@@ -985,6 +1039,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>मनपसंद डिज़ाइन केक</h3>
+      <p class="stock-note-line"></p>
       <p class="price" id="custom-cake-price">₹250</p>
       <select id="Cake1-option" class="select-option" onchange="document.getElementById('custom-cake-price').innerText = '₹' + this.value">
         <option value="250">One Pound - ₹250</option>
@@ -1006,6 +1061,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Kurkure Momos</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹60 <span style="font-size: 13px; color: #aaa;">(6 Pcs)</span></p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Kurkure Momos (6 Pcs)', 60)">Add to Cart</button>
@@ -1022,6 +1078,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Egg Roll</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹70 (Double Egg)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Egg Roll (Double Egg)', 70)">Add to Cart</button>
@@ -1038,6 +1095,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paneer Roll</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹100</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Paneer Roll', 100)">Add to Cart</button>
@@ -1054,6 +1112,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Veg Roll</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹50 (1 pc)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Veg Roll', 50)">Add to Cart</button>
@@ -1070,6 +1129,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paneer Chowmein</h3>
+      <p class="stock-note-line"></p>
       <p class="price"><span class="half">₹100 (Half)</span> | <span class="full">₹180 (Full)</span></p>
       <select id="paneer-chowmein-option" class="select-option">
         <option value="100">Half Plate - ₹100</option>
@@ -1090,6 +1150,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Egg Chowmein</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹70</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Egg Chowmein', 70)">Add to Cart</button>
@@ -1106,6 +1167,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Chowmein</h3>
+      <p class="stock-note-line"></p>
       <p class="price"><span class="half">₹50 (Half)</span> | <span class="full">₹90 (Full)</span></p>
       <select id="chowmein-option" class="select-option">
         <option value="50">Half Plate - ₹50</option>
@@ -1126,6 +1188,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Mushroom Chilli</h3>
+      <p class="stock-note-line"></p>
       <p class="price"><span class="half">₹120 (Half)</span> | <span class="full">₹190 (Full)</span></p>
       <select id="mushroom-chilli-option" class="select-option">
         <option value="120">Half Plate - ₹120</option>
@@ -1146,6 +1209,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Manchurian</h3>
+      <p class="stock-note-line"></p>
       <p class="price"><span class="half">₹80 (Half)</span> | <span class="full">₹130 (Full)</span></p>
       <select id="Manchurian-option" class="select-option">
         <option value="80">Half Plate - ₹80</option>
@@ -1166,6 +1230,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paneer Chilli</h3>
+      <p class="stock-note-line"></p>
       <p class="price"><span class="half">₹130 (Half)</span> | <span class="full">₹200 (Full)</span></p>
       <select id="paneer-chilli-option" class="select-option">
         <option value="130">Half Plate - ₹130</option>
@@ -1186,6 +1251,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Chicken Chilli</h3>
+      <p class="stock-note-line"></p>
       <p class="price"><span class="half">₹150 (Half)</span> | <span class="full">₹200 (Full)</span></p>
       <select id="chicken-chilli-option" class="select-option">
         <option value="150">Half Plate - ₹150 (4 pcs)</option>
@@ -1206,6 +1272,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Paratha</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹30 (2 pcs)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Paratha (2 pcs)', 30)">Add to Cart</button>
@@ -1222,6 +1289,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Roti</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹12</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Roti', 12)">Add to Cart</button>
@@ -1238,6 +1306,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Laccha Paratha</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹30 (1 pc)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Laccha Paratha', 30)">Add to Cart</button>
@@ -1254,6 +1323,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Veg Biryani</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹200 (Full Plate)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Veg Biryani (Full Plate)', 200)">Add to Cart</button>
@@ -1270,6 +1340,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="card-body">
       <h3>Chicken Biryani</h3>
+      <p class="stock-note-line"></p>
       <p class="price">₹250 (Full Plate)</p>
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Chicken Biryani (Full Plate)', 250)">Add to Cart</button>
@@ -1499,7 +1570,7 @@ function updatePizza(select) {
   const newHref = `https://wa.me/917061632122?text=${text}`;
   waBtn.dataset.origHref = newHref;
 
-  if (isStoreOpen) {
+  if (isStoreOpen && !card.classList.contains("stock-disabled")) {
     waBtn.href = newHref;
   } else {
     waBtn.removeAttribute("href");
@@ -1521,6 +1592,23 @@ function showToast(msg) {
 
 // Cart State
 let cart = [];
+let menuStockMap = new Map();
+
+function slugifyMenuName(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/\(.*?\)/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function getStockBlockReason(name) {
+  const row = menuStockMap.get(slugifyMenuName(name));
+  if (!row) return null;
+  if (row.availability === "out_of_stock") return `${name} abhi Out of Stock hai.`;
+  if (row.availability === "coming_soon") return row.stock_note || `${name} Coming Soon hai.`;
+  return null;
+}
 
 function updateCartUI() {
   const list = document.getElementById("cartItemsList");
@@ -1551,7 +1639,6 @@ function updateCartUI() {
   document.getElementById("barItemTotal").textContent = "₹" + total;
   document.getElementById("barItemCount").textContent = `${count} ${count === 1 ? 'ITEM' : 'ITEMS'}`;
 
-  // Toggle Bottom Bar
   const floatingBar = document.getElementById("floatingCart");
   if (cart.length > 0) {
     floatingBar.classList.add("active");
@@ -1564,6 +1651,11 @@ function updateCartUI() {
 function addToCart(name, price) {
   if (!isStoreOpen) {
     alert(closedReason);
+    return;
+  }
+  const stockReason = getStockBlockReason(name);
+  if (stockReason) {
+    alert(stockReason);
     return;
   }
   const existing = cart.find(i => i.name === name);
@@ -1596,12 +1688,10 @@ function changeQty(index, delta) {
   updateCartUI();
 }
 
-// Modal Toggle
 function openCartModal() { document.getElementById("cartModal").classList.add("open"); }
 function closeCartModal() { document.getElementById("cartModal").classList.remove("open"); }
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
 
 /* =========================================================
    AUTHENTICATION & DATABASE LOGIC
@@ -1751,7 +1841,7 @@ async function fetchOrderHistory() {
   `).join("");
 }
 
-// Updated WhatsApp Checkout (Requires Login + Store Open)
+// Updated WhatsApp Checkout (Requires Login + Store Open + Live Stock Check)
 async function checkoutWhatsApp() {
   if (!isStoreOpen) {
     alert(closedReason);
@@ -1776,13 +1866,21 @@ async function checkoutWhatsApp() {
     return;
   }
 
+  await syncMenuStockFromSupabase();
+  for (const item of cart) {
+    const blocked = getStockBlockReason(item.name);
+    if (blocked) {
+      alert(blocked + " Kripya cart se remove karein.");
+      return;
+    }
+  }
+
   let orderItems = cart.map(i => `• ${i.name} x${i.qty} - ₹${i.price * i.qty}`).join("\n");
   let total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
 
   const contactInfo = currentUser.phone ? `${currentUser.phone}` : "";
   const emailInfo = currentUser.email ? `\n📧 *Email:* ${currentUser.email}` : "";
 
-  // Supabase Database Entry
   await supabaseClient.from('orders').insert([{
     customer_phone: currentUser.phone || currentUser.email,
     customer_name: currentUser.name,
@@ -1795,15 +1893,14 @@ async function checkoutWhatsApp() {
   window.open(`https://wa.me/917061632122?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-
 /* =========================================================
    2:00 PM - 9:00 PM AUTO TIMING + FESTIVAL / MANUAL OVERRIDE
 ========================================================= */
 let isStoreOpen = true;
 let closedReason = "Kitchen Closed • Opens at 2:00 PM";
 
-const OPEN_HOUR = 14;  // 2:00 PM (14:00)
-const CLOSE_HOUR = 21; // 9:00 PM (21:00)
+const OPEN_HOUR = 14;
+const CLOSE_HOUR = 21;
 
 function getISTHour() {
   const now = new Date();
@@ -1816,7 +1913,6 @@ async function checkStoreStatus() {
   let mode = "auto";
   let dbCustomMsg = "";
 
-  // 1. Supabase se current mode fetch karein
   try {
     const { data, error } = await supabaseClient
       .from('store_settings')
@@ -1832,16 +1928,12 @@ async function checkStoreStatus() {
     console.log("Supabase settings fetch failed, falling back to auto timer.");
   }
 
-  // 2. Mode ke hisaab se Open/Close decide karein
   if (mode === "force_open") {
-    // Festival mode: Time kuch bhi ho, kitchen open rahega
     isStoreOpen = true;
   } else if (mode === "force_closed") {
-    // Emergency close mode: Time kuch bhi ho, kitchen band rahega
     isStoreOpen = false;
     closedReason = dbCustomMsg || "Kitchen Closed Today";
   } else {
-    // 'auto' mode: 2:00 PM se 9:00 PM tak open
     if (currentHour >= OPEN_HOUR && currentHour < CLOSE_HOUR) {
       isStoreOpen = true;
     } else {
@@ -1858,7 +1950,6 @@ function updateStoreUI() {
   const statusText = document.getElementById("kitchenStatusText");
 
   if (!isStoreOpen) {
-    // CLOSED UI
     badge.classList.add("closed");
     statusText.textContent = closedReason;
 
@@ -1871,23 +1962,82 @@ function updateStoreUI() {
       }
     });
   } else {
-    // OPEN UI
     badge.classList.remove("closed");
     statusText.textContent = "Kitchen Open • Delivering in Sikandra";
 
-    document.querySelectorAll(".cart-btn, .wa-btn").forEach(btn => {
-      btn.classList.remove("btn-disabled");
-      if (btn.classList.contains("cart-btn")) btn.textContent = "Add to Cart";
-      if (btn.classList.contains("wa-btn") && btn.dataset.origHref) {
-        btn.setAttribute("href", btn.dataset.origHref);
+    document.querySelectorAll(".food-card").forEach(card => {
+      const blocked = card.classList.contains("stock-disabled");
+      const cartBtn = card.querySelector(".cart-btn");
+      const waBtn = card.querySelector(".wa-btn");
+      if (!blocked) {
+        cartBtn?.classList.remove("btn-disabled");
+        if (cartBtn) cartBtn.textContent = "Add to Cart";
+        waBtn?.classList.remove("btn-disabled");
+        if (waBtn && waBtn.dataset.origHref) waBtn.setAttribute("href", waBtn.dataset.origHref);
       }
     });
   }
 }
 
-// Page load hote hi check karein aur har 30 second mein refresh karein
+async function syncMenuStockFromSupabase() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("menu_items")
+      .select("id, name, availability, stock_note");
+    if (error || !data) return;
+
+    menuStockMap = new Map();
+    data.forEach(r => {
+      if (r.id) menuStockMap.set(r.id, r);
+      if (r.name) menuStockMap.set(slugifyMenuName(r.name), r);
+    });
+
+    document.querySelectorAll(".food-card").forEach(card => {
+      const title = card.querySelector("h3")?.textContent?.trim() || "";
+      const row = menuStockMap.get(card.dataset.menuId || slugifyMenuName(title));
+      const wrap = card.querySelector(".card-image-wrap");
+      let badge = wrap?.querySelector(".stock-badge-overlay");
+      if (!badge && wrap) {
+        badge = document.createElement("span");
+        badge.className = "stock-badge-overlay";
+        wrap.appendChild(badge);
+      }
+      const noteEl = card.querySelector(".stock-note-line");
+      const cartBtn = card.querySelector(".cart-btn");
+      const waBtn = card.querySelector(".wa-btn");
+
+      card.classList.remove("stock-disabled");
+      if (badge) { badge.className = "stock-badge-overlay"; badge.textContent = ""; }
+      if (noteEl) { noteEl.style.display = "none"; noteEl.textContent = ""; }
+
+      if (row && (row.availability === "out_of_stock" || row.availability === "coming_soon")) {
+        const isOos = row.availability === "out_of_stock";
+        card.classList.add("stock-disabled");
+        if (badge) {
+          badge.textContent = isOos ? "Out of Stock" : "Coming Soon";
+          badge.classList.add(isOos ? "oos" : "soon");
+        }
+        if (noteEl && row.stock_note) {
+          noteEl.textContent = row.stock_note;
+          noteEl.style.display = "block";
+        }
+        if (cartBtn) cartBtn.textContent = isOos ? "Out of Stock" : "Coming Soon";
+        if (waBtn && !waBtn.dataset.origHref) waBtn.dataset.origHref = waBtn.getAttribute("href") || "";
+        waBtn?.removeAttribute("href");
+      } else if (isStoreOpen) {
+        if (cartBtn) cartBtn.textContent = "Add to Cart";
+        if (waBtn && waBtn.dataset.origHref) waBtn.setAttribute("href", waBtn.dataset.origHref);
+      }
+    });
+  } catch (e) {}
+}
+
 checkStoreStatus();
-setInterval(checkStoreStatus, 30000);
+syncMenuStockFromSupabase();
+setInterval(() => {
+  checkStoreStatus();
+  syncMenuStockFromSupabase();
+}, 30000);
 </script>
 </body>
 </html>
