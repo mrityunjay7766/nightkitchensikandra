@@ -463,163 +463,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- Menu Grid -->
 <section class="menu">
-  <!-- Butter Sandwich -->
-  <div class="food-card" data-category="rolls">
-    <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/HxL3wVkt/sndwith.avif" alt="Butter Sandwich" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Butter Sandwich</h3>
-      <p class="price">₹79</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Butter Sandwich', 79)">Add to Cart</button>
-        <a href="https://wa.me/917061632122?text=I%20want%20to%20order%20Butter%20Sandwich%0AName:%0AMobile%20No:%0AAddress:%0APrice-79" class="order-btn wa-btn">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
 
-  <!-- Corn Pizza -->
+ <!-- 1. Margherita Pizza (₹119) -->
   <div class="food-card" data-category="pizza">
     <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/rpMTrTx4/Screenshot-2026-04-14-141443.png" alt="Corn Pizza" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Corn Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
-      <select class="size-dropdown" data-name="Corn Pizza" onchange="updatePizza(this)">
-        <option value="139" data-size="Regular - 1 Person">Regular - ₹139 (1 Person)</option>
-        <option value="220" data-size="Medium - 2 Persons">Medium - ₹220 (2 Persons)</option>
-        <option value="290" data-size="Large - 3 Persons">Large - ₹290 (3 Persons)</option>
-      </select>
-      <p class="price">₹139</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Corn Pizza (Regular - 1 Person)',139)">Add to Cart</button>
-        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Corn%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-139">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mexican Green Wave Pizza -->
-  <div class="food-card" data-category="pizza">
-    <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/sx1dQghf/Whats-App-Image-2026-03-08-at-12-29-40.jpg" alt="Mexican Green Wave Pizza" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Mexican Green Wave Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
-      <select class="size-dropdown" data-name="Mexican Green Wave Pizza" onchange="updatePizza(this)">
-        <option value="179" data-size="Regular - 1 Person">Regular - ₹179 (1 Person)</option>
-        <option value="240" data-size="Medium - 2 Persons">Medium - ₹240 (2 Persons)</option>
-        <option value="310" data-size="Large - 3 Persons">Large - ₹310 (3 Persons)</option>
-      </select>
-      <p class="price">₹179</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Mexican Green Wave Pizza (Regular - 1 Person)',179)">Add to Cart</button>
-        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Mexican%20Green%20Wave%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-179">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Paneer Makhni Pizza -->
-  <div class="food-card" data-category="pizza">
-    <div class="card-image-wrap">
-      <img src="https://vumdefdhnmvivncaebgd.supabase.co/storage/v1/object/public/night%20kitchen%20image/Makhni%20Pizza.png" alt="Paneer Makhni Pizza" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Paneer Makhni Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
-      <select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)">
-        <option value="200" data-size="Regular - 1 Person">Regular - ₹200 (1 Person)</option>
-        <option value="300" data-size="Medium - 2 Persons">Medium - ₹300 (2 Persons)</option>
-        <option value="400" data-size="Large - 3 Persons">Large - ₹400 (3 Persons)</option>
-      </select>
-      <p class="price">₹200</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Paneer Makhni Pizza (Regular - 1 Person)',200)">Add to Cart</button>
-        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Makhni%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-200">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Special Paneer Pizza -->
-  <div class="food-card" data-category="pizza">
-    <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/xCh6Rn7K/pizza.avif" alt="Special Paneer Pizza" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Special Paneer Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
-      <select class="size-dropdown" data-name="Special Paneer Pizza" onchange="updatePizza(this)">
-        <option value="149" data-size="Regular - 1 Person">Regular - ₹149 (1 Person)</option>
-        <option value="250" data-size="Medium - 2 Persons">Medium - ₹250 (2 Persons)</option>
-        <option value="330" data-size="Large - 3 Persons">Large - ₹330 (3 Persons)</option>
-      </select>
-      <p class="price">₹149</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Special Paneer Pizza (Regular - 1 Person)',149)">Add to Cart</button>
-        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Special%20Paneer%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-149">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Peppy Paneer Pizza -->
-  <div class="food-card" data-category="pizza">
-    <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/7YCw1VN6/Whats-App-Image-2026-03-02-at-20-57-56.jpg" alt="Peppy Paneer Pizza" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Peppy Paneer Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
-      <select class="size-dropdown" data-name="Peppy Paneer Pizza" onchange="updatePizza(this)">
-        <option value="169" data-size="Regular - 1 Person">Regular - ₹169 (1 Person)</option>
-        <option value="270" data-size="Medium - 2 Persons">Medium - ₹270 (2 Persons)</option>
-        <option value="320" data-size="Large - 3 Persons">Large - ₹320 (3 Persons)</option>
-      </select>
-      <p class="price">₹169</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Peppy Paneer Pizza (Regular - 1 Person)',169)">Add to Cart</button>
-        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Peppy%20Paneer%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-169">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Veggie Paradise Pizza -->
-  <div class="food-card" data-category="pizza">
-    <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/FHBSWDtd/Whats-App-Image-2026-03-02-at-20-54-42.jpg" alt="Veggie Paradise Pizza" loading="lazy">
-      <span class="food-tag veg">Veg</span>
-    </div>
-    <div class="card-body">
-      <h3>Veggie Paradise Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
-      <select class="size-dropdown" data-name="Veggie Paradise Pizza" onchange="updatePizza(this)">
-        <option value="170" data-size="Regular - 1 Person">Regular - ₹170 (1 Person)</option>
-        <option value="289" data-size="Medium - 2 Persons">Medium - ₹289 (2 Persons)</option>
-        <option value="390" data-size="Large - 3 Persons">Large - ₹390 (3 Persons)</option>
-      </select>
-      <p class="price">₹170</p>
-      <div class="btn-group">
-        <button class="order-btn cart-btn" onclick="addToCart('Veggie Paradise Pizza (Regular - 1 Person)',170)">Add to Cart</button>
-        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veggie%20Paradise%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-170">Order on WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Margherita Pizza -->
-  <div class="food-card" data-category="pizza">
-    <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/y6cDh7YV/Whats-App-Image-2026-03-02-at-20-45-51.jpg" alt="Margherita Pizza" loading="lazy">
+      <img src="https://i.postimg.cc/y6cDh7YV/Whats-App-Image-2026-03-02-at-20-45-51.jpg" alt="Margherita Pizza" decoding="async">
       <span class="food-tag veg">Veg</span>
     </div>
     <div class="card-body">
       <h3>Margherita Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
+      <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Margherita Pizza" onchange="updatePizza(this)">
         <option value="119" data-size="Regular - 1 Person">Regular - ₹119 (1 Person)</option>
         <option value="199" data-size="Medium - 2 Persons">Medium - ₹199 (2 Persons)</option>
@@ -633,15 +486,191 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
 
-  <!-- Paneer Corn Pizza -->
+<!-- 2. Corn Pizza (₹139) -->
   <div class="food-card" data-category="pizza">
     <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/CxpMFQ3Q/Chat-GPT-Image-Mar-2-2026-11-02-24-PM.jpg" alt="Paneer Corn Pizza" loading="lazy">
+      <img src="https://i.postimg.cc/rpMTrTx4/Screenshot-2026-04-14-141443.png" alt="Corn Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Corn Pizza</h3>
+      <label class="size-label">Select Size &amp; Serving:</label>
+      <select class="size-dropdown" data-name="Corn Pizza" onchange="updatePizza(this)">
+        <option value="139" data-size="Regular - 1 Person">Regular - ₹139 (1 Person)</option>
+        <option value="220" data-size="Medium - 2 Persons">Medium - ₹220 (2 Persons)</option>
+        <option value="290" data-size="Large - 3 Persons">Large - ₹290 (3 Persons)</option>
+      </select>
+      <p class="price">₹139</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Corn Pizza (Regular - 1 Person)',139)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Corn%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-139">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 3. Onion & Capsicum Pizza (₹149) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/xCnJ57tj/Onion-Capsicum.webp" alt="Onion & Capsicum Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Onion &amp; Capsicum Pizza</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Onion &amp; Capsicum</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Onion & Capsicum Pizza" onchange="updatePizza(this)">
+        <option value="149" data-size="Regular">Regular - ₹149</option>
+        <option value="259" data-size="Medium">Medium - ₹259</option>
+      </select>
+      <p class="price">₹149</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Onion & Capsicum Pizza (Regular)',149)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Onion%20%26%20Capsicum%20Pizza%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-149">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 4. Special Paneer Pizza (₹149) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/xCh6Rn7K/pizza.avif" alt="Special Paneer Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Special Paneer Pizza</h3>
+      <label class="size-label">Select Size &amp; Serving:</label>
+      <select class="size-dropdown" data-name="Special Paneer Pizza" onchange="updatePizza(this)">
+        <option value="149" data-size="Regular - 1 Person">Regular - ₹149 (1 Person)</option>
+        <option value="250" data-size="Medium - 2 Persons">Medium - ₹250 (2 Persons)</option>
+        <option value="330" data-size="Large - 3 Persons">Large - ₹330 (3 Persons)</option>
+      </select>
+      <p class="price">₹149</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Special Paneer Pizza (Regular - 1 Person)',149)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Special%20Paneer%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-149">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 5. Makhani Corn & Cheese (₹159) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/B64LpyMQ/Sweet-Corn-Makhani-Pizza.webp" alt="Makhani Corn & Cheese" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Makhani Corn &amp; Cheese</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Makhani Sauce • Sweet Corn</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Makhani Corn & Cheese" onchange="updatePizza(this)">
+        <option value="159" data-size="Regular">Regular - ₹159</option>
+        <option value="279" data-size="Medium">Medium - ₹279</option>
+      </select>
+      <p class="price">₹159</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Makhani Corn & Cheese (Regular)',159)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Makhani%20Corn%20%26%20Cheese%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-159">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 6. Double Cheese Margherita (₹169) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/Ssk2d5DK/4-double-cheese.webp" alt="Double Cheese Margherita" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Double Cheese Margherita</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Double Cheese &amp; Liquid Cheese</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Double Cheese Margherita" onchange="updatePizza(this)">
+        <option value="169" data-size="Regular">Regular - ₹169</option>
+        <option value="289" data-size="Medium">Medium - ₹289</option>
+      </select>
+      <p class="price">₹169</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Double Cheese Margherita (Regular)',169)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Double%20Cheese%20Margherita%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-169">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 7. Paneer & Onion Classic (₹169) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/DZnJ6DBw/Paneer-and-Onion-Pizza.webp" alt="Paneer & Onion Classic" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Paneer &amp; Onion Classic</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Paneer &amp; Onion</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Paneer & Onion Classic" onchange="updatePizza(this)">
+        <option value="169" data-size="Regular">Regular - ₹169</option>
+        <option value="289" data-size="Medium">Medium - ₹289</option>
+      </select>
+      <p class="price">₹169</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Paneer & Onion Classic (Regular)',169)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20%26%20Onion%20Classic%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-169">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 8. Peppy Paneer Pizza (₹169) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/7YCw1VN6/Whats-App-Image-2026-03-02-at-20-57-56.jpg" alt="Peppy Paneer Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Peppy Paneer Pizza</h3>
+      <label class="size-label">Select Size &amp; Serving:</label>
+      <select class="size-dropdown" data-name="Peppy Paneer Pizza" onchange="updatePizza(this)">
+        <option value="169" data-size="Regular - 1 Person">Regular - ₹169 (1 Person)</option>
+        <option value="270" data-size="Medium - 2 Persons">Medium - ₹270 (2 Persons)</option>
+        <option value="320" data-size="Large - 3 Persons">Large - ₹320 (3 Persons)</option>
+      </select>
+      <p class="price">₹169</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Peppy Paneer Pizza (Regular - 1 Person)',169)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Peppy%20Paneer%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-169">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 9. Veggie Paradise Pizza (₹170) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/FHBSWDtd/Whats-App-Image-2026-03-02-at-20-54-42.jpg" alt="Veggie Paradise Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Veggie Paradise Pizza</h3>
+      <label class="size-label">Select Size &amp; Serving:</label>
+      <select class="size-dropdown" data-name="Veggie Paradise Pizza" onchange="updatePizza(this)">
+        <option value="170" data-size="Regular - 1 Person">Regular - ₹170 (1 Person)</option>
+        <option value="289" data-size="Medium - 2 Persons">Medium - ₹289 (2 Persons)</option>
+        <option value="390" data-size="Large - 3 Persons">Large - ₹390 (3 Persons)</option>
+      </select>
+      <p class="price">₹170</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Veggie Paradise Pizza (Regular - 1 Person)',170)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Veggie%20Paradise%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-170">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 10. Paneer Corn Pizza (₹170) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/CxpMFQ3Q/Chat-GPT-Image-Mar-2-2026-11-02-24-PM.jpg" alt="Paneer Corn Pizza" decoding="async">
       <span class="food-tag veg">Veg</span>
     </div>
     <div class="card-body">
       <h3>Paneer Corn Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
+      <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Paneer Corn Pizza" onchange="updatePizza(this)">
         <option value="170" data-size="Regular - 1 Person">Regular - ₹170 (1 Person)</option>
         <option value="260" data-size="Medium - 2 Persons">Medium - ₹260 (2 Persons)</option>
@@ -655,15 +684,81 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
   </div>
 
-  <!-- Mushroom Pizza -->
+<!-- 11. Mexican Green Wave Pizza (₹179) -->
   <div class="food-card" data-category="pizza">
     <div class="card-image-wrap">
-      <img src="https://i.postimg.cc/XqqDLn57/mashroom-pizza.jpg" alt="Mushroom Pizza" loading="lazy">
+      <img src="https://i.postimg.cc/sx1dQghf/Whats-App-Image-2026-03-08-at-12-29-40.jpg" alt="Mexican Green Wave Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Mexican Green Wave Pizza</h3>
+      <label class="size-label">Select Size &amp; Serving:</label>
+      <select class="size-dropdown" data-name="Mexican Green Wave Pizza" onchange="updatePizza(this)">
+        <option value="179" data-size="Regular - 1 Person">Regular - ₹179 (1 Person)</option>
+        <option value="240" data-size="Medium - 2 Persons">Medium - ₹240 (2 Persons)</option>
+        <option value="310" data-size="Large - 3 Persons">Large - ₹310 (3 Persons)</option>
+      </select>
+      <p class="price">₹179</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Mexican Green Wave Pizza (Regular - 1 Person)',179)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Mexican%20Green%20Wave%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-179">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 12. Spicy Triple Tango (₹179) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/vBbghj3T/spicy-triple-tango.webp" alt="Spicy Triple Tango" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Spicy Triple Tango</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Sweet Corn, Jalapeño &amp; Red Paprika</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Spicy Triple Tango" onchange="updatePizza(this)">
+        <option value="179" data-size="Regular">Regular - ₹179</option>
+        <option value="299" data-size="Medium">Medium - ₹299</option>
+      </select>
+      <p class="price">₹179</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Spicy Triple Tango (Regular)',179)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Spicy%20Triple%20Tango%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-179">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 13. Olive & Jalapeno Zinger (₹179) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/qR4hwYjg/Olive-Jalapeno-zinger.webp" alt="Olive & Jalapeno Zinger" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Olive &amp; Jalapeño Zinger</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Black Olives, Jalapeño &amp; Onion</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Olive & Jalapeno Zinger" onchange="updatePizza(this)">
+        <option value="179" data-size="Regular">Regular - ₹179</option>
+        <option value="299" data-size="Medium">Medium - ₹299</option>
+      </select>
+      <p class="price">₹179</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Olive & Jalapeno Zinger (Regular)',179)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Olive%20%26%20Jalapeno%20Zinger%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-179">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 14. Mushroom Pizza (₹180) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/XqqDLn57/mashroom-pizza.jpg" alt="Mushroom Pizza" decoding="async">
       <span class="food-tag veg">Veg</span>
     </div>
     <div class="card-body">
       <h3>Mushroom Pizza</h3>
-      <label class="size-label">Select Size & Serving:</label>
+      <label class="size-label">Select Size &amp; Serving:</label>
       <select class="size-dropdown" data-name="Mushroom Pizza" onchange="updatePizza(this)">
         <option value="180" data-size="Regular - 1 Person">Regular - ₹180 (1 Person)</option>
         <option value="250" data-size="Medium - 2 Persons">Medium - ₹250 (2 Persons)</option>
@@ -673,6 +768,160 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="btn-group">
         <button class="order-btn cart-btn" onclick="addToCart('Mushroom Pizza (Regular - 1 Person)',180)">Add to Cart</button>
         <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Mushroom%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-180">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 15. Farmhouse Special (₹199) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/rmM0jbQd/farmhouse-special.webp" alt="Farmhouse Special" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Farmhouse Special</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Mushroom, Onion &amp; Capsicum</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Farmhouse Special" onchange="updatePizza(this)">
+        <option value="199" data-size="Regular">Regular - ₹199</option>
+        <option value="329" data-size="Medium">Medium - ₹329</option>
+      </select>
+      <p class="price">₹199</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Farmhouse Special (Regular)',199)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Farmhouse%20Special%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-199">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 16. Creamy White Sauce Pizza (₹199) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/qR4hwYjz/creamy-white-sauce.webp" alt="Creamy White Sauce Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Creamy White Sauce Pizza</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">White Sauce • Corn, Olives &amp; Capsicum</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Creamy White Sauce Pizza" onchange="updatePizza(this)">
+        <option value="199" data-size="Regular">Regular - ₹199</option>
+        <option value="329" data-size="Medium">Medium - ₹329</option>
+      </select>
+      <p class="price">₹199</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Creamy White Sauce Pizza (Regular)',199)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Creamy%20White%20Sauce%20Pizza%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-199">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 17. Makhani Mushroom Delight (₹199) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/zB7Lcjcz/makhni-Mushroom-delight.webp" alt="Makhani Mushroom Delight" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Makhani Mushroom Delight</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Makhani Sauce • Mushroom, Onion &amp; Capsicum</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Makhani Mushroom Delight" onchange="updatePizza(this)">
+        <option value="199" data-size="Regular">Regular - ₹199</option>
+        <option value="339" data-size="Medium">Medium - ₹339</option>
+      </select>
+      <p class="price">₹199</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Makhani Mushroom Delight (Regular)',199)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Makhani%20Mushroom%20Delight%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-199">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 18. Paneer Makhni Pizza (₹200) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://vumdefdhnmvivncaebgd.supabase.co/storage/v1/object/public/night%20kitchen%20image/Makhni%20Pizza.png" alt="Paneer Makhni Pizza" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Paneer Makhni Pizza</h3>
+      <label class="size-label">Select Size &amp; Serving:</label>
+      <select class="size-dropdown" data-name="Paneer Makhni Pizza" onchange="updatePizza(this)">
+        <option value="200" data-size="Regular - 1 Person">Regular - ₹200 (1 Person)</option>
+        <option value="300" data-size="Medium - 2 Persons">Medium - ₹300 (2 Persons)</option>
+        <option value="400" data-size="Large - 3 Persons">Large - ₹400 (3 Persons)</option>
+      </select>
+      <p class="price">₹200</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Paneer Makhni Pizza (Regular - 1 Person)',200)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Paneer%20Makhni%20Pizza%20%28Regular%20-%201%20Person%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-200">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 19. Fiery Paneer & Jalapeno (₹209) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/G2KB5Q5c/Fiery-Paneer-Jalapeno-Pizza.webp" alt="Fiery Paneer & Jalapeno" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Fiery Paneer &amp; Jalapeño</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Spicy Paneer, Jalapeño, Paprika &amp; Onion</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Fiery Paneer & Jalapeno" onchange="updatePizza(this)">
+        <option value="209" data-size="Regular">Regular - ₹209</option>
+        <option value="349" data-size="Medium">Medium - ₹349</option>
+      </select>
+      <p class="price">₹209</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Fiery Paneer & Jalapeno (Regular)',209)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Fiery%20Paneer%20%26%20Jalapeno%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-209">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 20. Shahi Paneer & Mushroom Makhani (₹229) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/QtmBybyd/shahi-Paneer-mushroom-Makhani-Pizza.webp" alt="Shahi Paneer & Mushroom Makhani" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Shahi Paneer &amp; Mushroom Makhani</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Makhani Sauce • Paneer, Mushroom, Corn &amp; Paprika</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Shahi Paneer & Mushroom Makhani" onchange="updatePizza(this)">
+        <option value="229" data-size="Regular">Regular - ₹229</option>
+        <option value="379" data-size="Medium">Medium - ₹379</option>
+      </select>
+      <p class="price">₹229</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Shahi Paneer & Mushroom Makhani (Regular)',229)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Shahi%20Paneer%20%26%20Mushroom%20Makhani%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-229">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+<!-- 21. Night Kitchen Loaded Special (₹239) -->
+  <div class="food-card" data-category="pizza">
+    <div class="card-image-wrap">
+      <img src="https://i.postimg.cc/hjsJ5r54/Loaded-Special-Pizza-Delight.webp" alt="Night Kitchen Loaded Special" decoding="async">
+      <span class="food-tag veg">Veg</span>
+    </div>
+    <div class="card-body">
+      <h3>Night Kitchen Loaded Special</h3>
+      <p style="font-size: 11.5px; color: #bbb; margin: 0 0 8px;">Paneer, Mushroom, Corn, Olives, Jalapeño &amp; Veggies</p>
+      <label class="size-label">Select Size:</label>
+      <select class="size-dropdown" data-name="Night Kitchen Loaded Special" onchange="updatePizza(this)">
+        <option value="239" data-size="Regular">Regular - ₹239</option>
+        <option value="399" data-size="Medium">Medium - ₹399</option>
+      </select>
+      <p class="price">₹239</p>
+      <div class="btn-group">
+        <button class="order-btn cart-btn" onclick="addToCart('Night Kitchen Loaded Special (Regular)',239)">Add to Cart</button>
+        <a class="order-btn wa-btn" href="https://wa.me/917061632122?text=I%20want%20to%20order%20Night%20Kitchen%20Loaded%20Special%20%28Regular%29%0AName:%0AMobile%20No:%0AAddress:%0APrice-239">Order on WhatsApp</a>
       </div>
     </div>
   </div>
